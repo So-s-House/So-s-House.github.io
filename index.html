@@ -59,6 +59,22 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="noise" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
       </filter>
+      <filter id="crayon-0" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="5" result="wax" />
+        <feDisplacementMap in="SourceGraphic" in2="wax" scale="1.7" />
+      </filter>
+      <filter id="crayon-1" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="8" result="wax" />
+        <feDisplacementMap in="SourceGraphic" in2="wax" scale="1.7" />
+      </filter>
+      <filter id="crayon-2" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="11" result="wax" />
+        <feDisplacementMap in="SourceGraphic" in2="wax" scale="1.7" />
+      </filter>
+      <filter id="crayon-3" x="-10%" y="-50%" width="120%" height="200%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="14" result="wax" />
+        <feDisplacementMap in="SourceGraphic" in2="wax" scale="1.7" />
+      </filter>
     </svg>
 
     <a class="skip" href="#welcome" data-i18n="skip">본문으로</a>
@@ -203,8 +219,188 @@
             >3D 뷰어 크게 보기 ↗</a
           >
         </div>
+
+        <div class="album" id="album">
+          <p class="eyebrow" data-i18n="galleryEyebrow">줄에 걸린 사진첩</p>
+          <h2 data-i18n="galleryTitle">세 집에 실제로 머문 장면</h2>
+          <p class="album-lead" data-i18n="galleryLead">
+            3D로 본 방 다음에, 실제 사진으로 천천히 훑어보세요.
+          </p>
+
+          <div class="hang-row" data-row="1">
+            <div class="hang-scroll">
+              <svg class="hang-string crayon-boil" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 8 16 Q 500 58 992 16" fill="none" stroke="#3a332c" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <div class="hang-track">
+                <button type="button" class="polaroid" data-photo="0" style="--tilt: -2.6deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit1-1.jpg" alt="" width="1200" height="802" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit1">1호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit11">삼각지 햇살 드는 아늑한 방</span>
+                  </span>
+                </button>
+                <button type="button" class="polaroid" data-photo="1" style="--tilt: 2.1deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit2-1.jpg" alt="" width="1200" height="800" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit2">2호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit21">효창공원 햇살 거실</span>
+                  </span>
+                </button>
+                <button type="button" class="polaroid" data-photo="2" style="--tilt: -1.5deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit3-1.jpg" alt="" width="1200" height="900" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit3">3호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit31">효창공원 아늑한 방</span>
+                  </span>
+                </button>
+                <button type="button" class="polaroid" data-photo="3" style="--tilt: 2.4deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit1-3.jpg" alt="" width="1200" height="802" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit1">1호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit13">햇살이 길게 드는 베란다</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hang-row" data-row="2">
+            <div class="hang-scroll">
+              <svg class="hang-string crayon-boil" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 8 18 Q 500 60 992 18" fill="none" stroke="#3a332c" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <div class="hang-track">
+                <button type="button" class="polaroid" data-photo="4" style="--tilt: -2.6deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit1-2.jpg" alt="" width="1200" height="801" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit1">1호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit12">창가에 놓인 포근한 침대</span>
+                  </span>
+                </button>
+                <button type="button" class="polaroid" data-photo="5" style="--tilt: 2.1deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit2-2.jpg" alt="" width="1200" height="800" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit2">2호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit22">창가 소파와 침실</span>
+                  </span>
+                </button>
+                <button type="button" class="polaroid" data-photo="6" style="--tilt: -1.5deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit2-3.jpg" alt="" width="1200" height="800" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit2">2호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit23">옥상에서 보는 서울 하늘</span>
+                  </span>
+                </button>
+                <button type="button" class="polaroid" data-photo="7" style="--tilt: 2.4deg">
+                  <span class="clothespin" aria-hidden="true">
+                    <svg viewBox="0 0 28 42" class="crayon-boil">
+                      <path d="M9 3.5c0-1.4 1.2-2.4 2.6-2.2l5.2.7c1.4.2 2.3 1.5 2.1 2.8L17.4 16H10.2L9 3.5Z" fill="#c4a574" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M8.2 16.2h11.8l1.6 20.4c.1 1.5-1 2.8-2.5 2.9H9.1c-1.5-.1-2.6-1.4-2.5-2.9L8.2 16.2Z" fill="#d7bc8d" stroke="#5a4632" stroke-width="1.3" />
+                      <path d="M14 16.4v20.6" stroke="#8a6a45" stroke-width="1.1" />
+                      <circle cx="14" cy="18.6" r="1.5" fill="#5a4632" />
+                    </svg>
+                  </span>
+                  <span class="polaroid-photo">
+                    <img src="assets/gallery/unit3-2.jpg" alt="" width="1200" height="900" />
+                  </span>
+                  <span class="polaroid-meta">
+                    <span class="polaroid-unit" data-i18n="unit3">3호점</span>
+                    <span class="polaroid-caption" data-i18n="capUnit32">책상과 침대가 있는 방</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <button type="button" class="lightbox-backdrop" data-lightbox-close aria-label="Close"></button>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+        <button type="button" class="lightbox-close" data-lightbox-close data-i18n="lightboxClose">닫기</button>
+        <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev data-i18n="lightboxPrev">이전</button>
+        <figure class="lightbox-figure">
+          <img id="lightbox-image" alt="" />
+          <figcaption>
+            <span id="lightbox-unit" class="lightbox-unit"></span>
+            <span id="lightbox-caption"></span>
+          </figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next data-i18n="lightboxNext">다음</button>
+      </div>
+    </div>
 
     <footer class="footer">
       <p class="footer-line">So's House — We Got This.</p>

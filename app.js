@@ -22,6 +22,20 @@
       spacesEyebrow: "공간",
       viewerLoading: "공간을 불러오는 중",
       viewerMore: "3D 뷰어 크게 보기 ↗",
+      galleryEyebrow: "줄에 걸린 사진첩",
+      galleryTitle: "세 집에 실제로 머문 장면",
+      galleryLead: "3D로 본 방 다음에, 실제 사진으로 천천히 훑어보세요.",
+      capUnit11: "삼각지 햇살 드는 아늑한 방",
+      capUnit21: "효창공원 햇살 거실",
+      capUnit31: "효창공원 아늑한 방",
+      capUnit13: "햇살이 길게 드는 베란다",
+      capUnit12: "창가에 놓인 포근한 침대",
+      capUnit22: "창가 소파와 침실",
+      capUnit23: "옥상에서 보는 서울 하늘",
+      capUnit32: "책상과 침대가 있는 방",
+      lightboxClose: "닫기",
+      lightboxPrev: "이전",
+      lightboxNext: "다음",
       mapLabel: "용산 동네 지도",
       title: "So's House — We Got This.",
       description:
@@ -49,6 +63,20 @@
       spacesEyebrow: "Spaces",
       viewerLoading: "Opening the space",
       viewerMore: "Open the 3D viewer ↗",
+      galleryEyebrow: "Photos on a line",
+      galleryTitle: "Real rooms from the three houses",
+      galleryLead: "After the 3D rooms, take a slow look through the photographs.",
+      capUnit11: "Cozy sunlit room in Samgakji",
+      capUnit21: "Sunlit living room in Hyochang",
+      capUnit31: "Cozy room in Hyochang",
+      capUnit13: "Sunlit veranda in Samgakji",
+      capUnit12: "Soft bed beside the window",
+      capUnit22: "Window seat and bedroom",
+      capUnit23: "Rooftop view over Seoul",
+      capUnit32: "Desk and bed in the quiet room",
+      lightboxClose: "Close",
+      lightboxPrev: "Previous",
+      lightboxNext: "Next",
       mapLabel: "Yongsan neighborhood map",
       title: "So's House — We Got This.",
       description:
@@ -114,7 +142,9 @@
     if (mapEl) mapEl.setAttribute("aria-label", t("mapLabel"));
     updateUnitNote();
     updateMarkerLabels();
+    updateGalleryLabels();
     if (viewerCanvas) viewerCanvas.setAttribute("aria-label", t(state.space));
+    if (lightboxOpen) renderLightbox();
   }
 
   function updateUnitNote() {
@@ -242,6 +272,124 @@
     });
   });
 
+  const PHOTOS = [
+    { src: "assets/gallery/unit1-1.jpg", unit: "unit1", cap: "capUnit11" },
+    { src: "assets/gallery/unit2-1.jpg", unit: "unit2", cap: "capUnit21" },
+    { src: "assets/gallery/unit3-1.jpg", unit: "unit3", cap: "capUnit31" },
+    { src: "assets/gallery/unit1-3.jpg", unit: "unit1", cap: "capUnit13" },
+    { src: "assets/gallery/unit1-2.jpg", unit: "unit1", cap: "capUnit12" },
+    { src: "assets/gallery/unit2-2.jpg", unit: "unit2", cap: "capUnit22" },
+    { src: "assets/gallery/unit2-3.jpg", unit: "unit2", cap: "capUnit23" },
+    { src: "assets/gallery/unit3-2.jpg", unit: "unit3", cap: "capUnit32" },
+  ];
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-image");
+  const lightboxUnit = document.getElementById("lightbox-unit");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  let lightboxIndex = 0;
+  let lightboxOpen = false;
+  let lastFocus = null;
+
+  function photoLabel(index) {
+    const photo = PHOTOS[index];
+    return t(photo.unit) + " · " + t(photo.cap);
+  }
+
+  function updateGalleryLabels() {
+    document.querySelectorAll(".polaroid").forEach(function (card) {
+      const index = Number(card.getAttribute("data-photo"));
+      const photo = PHOTOS[index];
+      if (!photo) return;
+      const img = card.querySelector("img");
+      if (img) img.alt = photoLabel(index);
+      card.setAttribute("aria-label", photoLabel(index));
+    });
+  }
+
+  function sagOffset(tNorm, row) {
+    const y0 = row === "2" ? 18 : 16;
+    const sag = row === "2" ? 42 : 42;
+    return y0 + 2 * (1 - tNorm) * tNorm * sag;
+  }
+
+  function alignHangingPhotos() {
+    document.querySelectorAll(".hang-row").forEach(function (row) {
+      const scroll = row.querySelector(".hang-scroll");
+      const cards = row.querySelectorAll(".polaroid");
+      if (!scroll || !cards.length) return;
+      const width = scroll.scrollWidth || scroll.clientWidth;
+      cards.forEach(function (card) {
+        const center = card.offsetLeft + card.offsetWidth / 2;
+        const tNorm = Math.min(Math.max(center / Math.max(width, 1), 0), 1);
+        const y = sagOffset(tNorm, row.getAttribute("data-row"));
+        card.style.setProperty("--hang", y.toFixed(2) + "px");
+      });
+    });
+  }
+
+  function renderLightbox() {
+    const photo = PHOTOS[lightboxIndex];
+    if (!photo || !lightboxImage) return;
+    lightboxImage.src = photo.src;
+    lightboxImage.alt = photoLabel(lightboxIndex);
+    lightboxUnit.textContent = t(photo.unit);
+    lightboxCaption.textContent = t(photo.cap);
+  }
+
+  function openLightbox(index) {
+    lightboxIndex = (index + PHOTOS.length) % PHOTOS.length;
+    lightboxOpen = true;
+    lastFocus = document.activeElement;
+    renderLightbox();
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    const closeBtn = lightbox.querySelector(".lightbox-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxOpen) return;
+    lightboxOpen = false;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function stepLightbox(delta) {
+    if (!lightboxOpen) return;
+    lightboxIndex = (lightboxIndex + delta + PHOTOS.length) % PHOTOS.length;
+    renderLightbox();
+  }
+
+  document.querySelectorAll(".polaroid").forEach(function (card) {
+    card.addEventListener("click", function () {
+      openLightbox(Number(card.getAttribute("data-photo")));
+    });
+  });
+
+  if (lightbox) {
+    lightbox.querySelectorAll("[data-lightbox-close]").forEach(function (btn) {
+      btn.addEventListener("click", closeLightbox);
+    });
+    const prev = lightbox.querySelector("[data-lightbox-prev]");
+    const next = lightbox.querySelector("[data-lightbox-next]");
+    if (prev) prev.addEventListener("click", function () { stepLightbox(-1); });
+    if (next) next.addEventListener("click", function () { stepLightbox(1); });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (!lightboxOpen) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") stepLightbox(-1);
+    if (event.key === "ArrowRight") stepLightbox(1);
+  });
+
+  window.addEventListener("resize", alignHangingPhotos);
+  window.addEventListener("load", alignHangingPhotos);
+
   applyLanguage("ko");
   initMap();
+  alignHangingPhotos();
+  requestAnimationFrame(alignHangingPhotos);
 })();
