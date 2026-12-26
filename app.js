@@ -22,9 +22,7 @@
       spacesEyebrow: "공간",
       viewerLoading: "공간을 불러오는 중",
       viewerMore: "3D 뷰어 크게 보기 ↗",
-      galleryEyebrow: "줄에 걸린 사진첩",
-      galleryTitle: "세 집에 실제로 머문 장면",
-      galleryLead: "3D로 본 방 다음에, 실제 사진으로 천천히 훑어보세요.",
+      galleryLabel: "사진",
       capUnit11: "삼각지 햇살 드는 아늑한 방",
       capUnit21: "효창공원 햇살 거실",
       capUnit31: "효창공원 아늑한 방",
@@ -63,9 +61,7 @@
       spacesEyebrow: "Spaces",
       viewerLoading: "Opening the space",
       viewerMore: "Open the 3D viewer ↗",
-      galleryEyebrow: "Photos on a line",
-      galleryTitle: "Real rooms from the three houses",
-      galleryLead: "After the 3D rooms, take a slow look through the photographs.",
+      galleryLabel: "Photos",
       capUnit11: "Cozy sunlit room in Samgakji",
       capUnit21: "Sunlit living room in Hyochang",
       capUnit31: "Cozy room in Hyochang",
@@ -131,6 +127,11 @@
     document.querySelectorAll("[data-i18n]").forEach(function (node) {
       const key = node.getAttribute("data-i18n");
       if (STRINGS[state.lang][key]) node.textContent = STRINGS[state.lang][key];
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      const key = node.getAttribute("data-i18n-aria");
+      if (STRINGS[state.lang][key]) node.setAttribute("aria-label", STRINGS[state.lang][key]);
     });
 
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
@@ -285,8 +286,7 @@
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightbox-image");
-  const lightboxUnit = document.getElementById("lightbox-unit");
-  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxDialog = lightbox ? lightbox.querySelector(".lightbox-dialog") : null;
   let lightboxIndex = 0;
   let lightboxOpen = false;
   let lastFocus = null;
@@ -333,8 +333,7 @@
     if (!photo || !lightboxImage) return;
     lightboxImage.src = photo.src;
     lightboxImage.alt = photoLabel(lightboxIndex);
-    lightboxUnit.textContent = t(photo.unit);
-    lightboxCaption.textContent = t(photo.cap);
+    if (lightboxDialog) lightboxDialog.setAttribute("aria-label", photoLabel(lightboxIndex));
   }
 
   function openLightbox(index) {

@@ -441,24 +441,18 @@ h2 {
   text-align: center;
 }
 
-.album h2,
-.album .eyebrow,
-.album-lead {
-  text-align: center;
-}
-
-.album-lead {
-  margin: 0 auto 48px;
-  color: var(--ink-soft);
-  max-width: 28em;
-}
-
 .hang-row {
-  margin: 0 0 56px;
+  margin: 0 0 48px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
 }
 
 .hang-scroll {
   position: relative;
+  width: max-content;
+  min-width: 100%;
   padding-top: 8px;
 }
 
@@ -468,6 +462,8 @@ h2 {
   top: 0;
   width: 100%;
   height: 72px;
+  max-width: none;
+  max-height: 72px;
   overflow: visible;
   pointer-events: none;
 }
@@ -495,28 +491,30 @@ h2 {
 }
 
 .hang-track {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 22px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 22px;
   align-items: start;
-  padding: 28px 8px 12px;
+  width: max-content;
+  min-width: 100%;
+  padding: 28px 8px 16px;
 }
 
 .polaroid {
   position: relative;
   display: block;
-  width: 100%;
+  flex: 0 0 auto;
+  width: 240px;
   margin: 0;
-  padding: 12px 12px 18px;
-  background: #fffdf9;
-  border: 1.5px solid #d8cfc3;
-  box-shadow:
-    0 10px 22px rgba(58, 51, 44, 0.08),
-    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  padding: 12px 12px 28px;
+  background: #ffffff;
+  border: 1.5px solid #1a1a1a;
+  box-shadow: 0 10px 22px rgba(17, 17, 17, 0.08);
   transform: translateY(var(--hang, 22px)) rotate(var(--tilt, 0deg));
   transform-origin: top center;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
   text-align: center;
+  scroll-snap-align: start;
 }
 
 .polaroid:hover,
@@ -534,25 +532,29 @@ h2 {
 .clothespin {
   position: absolute;
   left: 50%;
-  top: -28px;
-  width: 28px;
-  height: 42px;
-  margin-left: -14px;
+  top: -26px;
+  width: 20px;
+  height: 34px;
+  max-width: 20px;
+  max-height: 34px;
+  margin-left: -10px;
   z-index: 3;
   pointer-events: none;
 }
 
 .clothespin svg {
   display: block;
-  width: 28px;
-  height: 42px;
+  width: 20px;
+  height: 34px;
+  max-width: 20px;
+  max-height: 34px;
   overflow: visible;
 }
 
 .polaroid-photo {
   display: block;
   overflow: hidden;
-  background: #f3eee6;
+  background: #ffffff;
   aspect-ratio: 4 / 3;
 }
 
@@ -560,26 +562,6 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.polaroid-meta {
-  display: block;
-  padding: 14px 4px 4px;
-}
-
-.polaroid-unit {
-  display: block;
-  color: var(--ink);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-}
-
-.polaroid-caption {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.55;
 }
 
 .lightbox[hidden] {
@@ -612,34 +594,17 @@ h2 {
 
 .lightbox-figure {
   margin: 0;
-  background: #fffdf9;
-  padding: 14px 14px 18px;
-  border: 1.5px solid #d8cfc3;
-  box-shadow: 0 18px 40px rgba(58, 51, 44, 0.12);
+  background: #ffffff;
+  padding: 14px;
+  border: 1.5px solid #1a1a1a;
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.1);
 }
 
 .lightbox-figure img {
   width: 100%;
-  max-height: min(68vh, 640px);
+  max-height: min(72vh, 680px);
   object-fit: contain;
-  background: #f7f3ec;
-}
-
-.lightbox-figure figcaption {
-  margin-top: 14px;
-  text-align: center;
-}
-
-.lightbox-unit {
-  display: block;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-}
-
-.lightbox-figure figcaption span:last-child {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink-soft);
+  background: #ffffff;
 }
 
 .lightbox-close,
@@ -690,6 +655,19 @@ body.lightbox-open {
   border-bottom: 1px solid var(--line);
 }
 
+@media (min-width: 1101px) {
+  .hang-scroll,
+  .hang-track {
+    width: 100%;
+  }
+
+  .polaroid {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 860px) {
   .topbar {
     padding: 14px 18px;
@@ -719,19 +697,21 @@ body.lightbox-open {
   .hang-scroll {
     width: max-content;
     min-width: 100%;
-    padding: 8px 28px 0;
+    padding: 8px 22px 0;
   }
 
   .hang-track {
     display: flex;
-    gap: 22px;
+    flex-wrap: nowrap;
+    gap: 18px;
+    width: max-content;
     padding: 28px 0 16px;
   }
 
   .polaroid {
-    flex: 0 0 228px;
-    width: 228px;
-    scroll-snap-align: center;
+    flex: 0 0 220px;
+    width: 220px;
+    scroll-snap-align: start;
   }
 
   .lightbox-dialog {
