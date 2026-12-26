@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>So's House — We Got This.</title>
+    <meta
+      name="description"
+      content="낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자. So's House — We Got This."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="assets/logo-mark.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/logo-mark.png" />
+    <meta property="og:title" content="So's House — We Got This." />
+    <meta
+      property="og:description"
+      content="Your first days in Seoul — whatever happens, we'll figure it out together."
+    />
+    <meta property="og:image" content="assets/logo-mark.png" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#welcome" data-i18n="skip">본문으로</a>
+
+    <header class="topbar">
+      <a class="brand-mark" href="#welcome" aria-label="So's House">
+        <img src="assets/logo-mark.png" alt="" width="1080" height="1080" />
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="welcome" class="hero">
+        <img
+          class="hero-logo ink"
+          src="assets/logo.png"
+          alt="So's House"
+          width="671"
+          height="671"
+        />
+        <p class="slogan">We Got This.</p>
+        <p class="hero-sub" data-i18n="heroSub">
+          낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자.
+        </p>
+
+        <div class="gallery" aria-hidden="false">
+          <figure class="gallery-item">
+            <img
+              class="ink"
+              src="assets/char-bear-student.png"
+              alt=""
+              width="670"
+              height="840"
+            />
+          </figure>
+          <figure class="gallery-item gallery-item-main">
+            <img
+              class="ink"
+              src="assets/char-ox-bear.png"
+              alt=""
+              width="880"
+              height="840"
+            />
+          </figure>
+          <figure class="gallery-item">
+            <img
+              class="ink"
+              src="assets/scene-rooftop-tea.png"
+              alt=""
+              width="540"
+              height="625"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section id="spirit" class="spirit">
+        <div class="spirit-copy">
+          <p class="eyebrow" data-i18n="spiritEyebrow">우리가 시작된 마음</p>
+          <h2 data-i18n="spiritTitle">서울에 처음 닿는 날의 자리</h2>
+          <p data-i18n="spiritP1">
+            낯선 도시에서, 누군가의 조용한 친절이 얼마나 큰 힘이 되는지 기억합니다.
+          </p>
+          <p data-i18n="spiritP2">
+            서울에 막 도착한 날에도, 편견 없이 기대어 쉴 수 있는 자리가 되고 싶었습니다.
+          </p>
+
+          <dl class="meanings">
+            <div>
+              <dt>So's</dt>
+              <dd data-i18n="meaningSos">따뜻한 호스트의 집</dd>
+            </div>
+            <div>
+              <dt>SOS</dt>
+              <dd data-i18n="meaningSosCall">낯선 도시에서 도움이 필요할 때 가장 먼저 떠올리는 곳</dd>
+            </div>
+            <div>
+              <dt>Sauce</dt>
+              <dd data-i18n="meaningSauce">서로 다른 문화가 자연스럽게 어우러지는 자리</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="spirit-art">
+          <img
+            class="ink"
+            src="assets/scene-rooftop-tea.png"
+            alt=""
+            width="540"
+            height="625"
+          />
+        </figure>
+      </section>
+
+      <section id="places" class="places">
+        <p class="eyebrow" data-i18n="placesEyebrow">지금 머물 수 있는 동네</p>
+        <h2 data-i18n="placesTitle">용산, 두 골목</h2>
+        <p class="places-lead" data-i18n="placesLead">
+          지도 위의 점은 동네의 공기만 가리킵니다.
+        </p>
+
+        <div class="pills" role="tablist" aria-label="Neighborhoods">
+          <button
+            type="button"
+            class="pill is-active"
+            data-hood="samgakji"
+            role="tab"
+            aria-selected="true"
+          >
+            <span data-i18n="hoodSamgakji">삼각지</span>
+          </button>
+          <button
+            type="button"
+            class="pill"
+            data-hood="hyochang"
+            role="tab"
+            aria-selected="false"
+          >
+            <span data-i18n="hoodHyochang">효창공원</span>
+          </button>
+        </div>
+
+        <div id="map" class="map" role="application" aria-label="Yongsan neighborhood map"></div>
+        <p id="hood-note" class="hood-note" data-i18n="noteSamgakji">
+          남산과 서울 한가운데 가까운, 조용한 골목의 동네.
+        </p>
+
+        <div class="viewer-block">
+          <div class="viewer-head">
+            <p class="eyebrow" data-i18n="spacesEyebrow">공간</p>
+            <div class="pills" role="tablist" aria-label="3D spaces">
+              <button
+                type="button"
+                class="pill is-active"
+                data-space="samgakji"
+                role="tab"
+                aria-selected="true"
+                data-i18n="spaceSamgakji"
+              >
+                Samgakji · 삼각지
+              </button>
+              <button
+                type="button"
+                class="pill"
+                data-space="hyochang"
+                role="tab"
+                aria-selected="false"
+                data-i18n="spaceHyochang"
+              >
+                Hyochang · 효창공원
+              </button>
+            </div>
+          </div>
+
+          <div class="viewer-shell">
+            <model-viewer
+              id="space-viewer"
+              src="assets/unit2.glb"
+              alt="Samgakji space"
+              camera-controls
+              touch-action="pan-y"
+              shadow-intensity="0.55"
+              exposure="1.05"
+              environment-image="neutral"
+              interaction-prompt="none"
+              camera-orbit="35deg 68deg auto"
+              min-camera-orbit="auto auto 40%"
+              max-camera-orbit="auto auto 220%"
+            ></model-viewer>
+            <p id="viewer-status" class="viewer-status" data-i18n="viewerLoading">공간을 불러오는 중</p>
+          </div>
+
+          <a
+            class="viewer-link"
+            href="https://soshouse-viewer.apps.grok.bot"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="viewerMore"
+            >3D 뷰어 크게 보기 ↗</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-line">So's House — We Got This.</p>
+      <p class="footer-links">
+        <a href="https://linktr.ee/soshouse.kr" target="_blank" rel="noopener noreferrer">Linktree</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:soshouse.kr@gmail.com">soshouse.kr@gmail.com</a>
+      </p>
+    </footer>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
