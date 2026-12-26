@@ -9,22 +9,19 @@
       spiritP2: "서울에 막 도착한 날에도, 편견 없이 기대어 쉴 수 있는 자리가 되고 싶었습니다.",
       meaningSos: "따뜻한 호스트의 집",
       meaningSosCall: "낯선 도시에서 도움이 필요할 때 가장 먼저 떠올리는 곳",
-      meaningSauce: "서로 다른 문화가 자연스럽게 어우러지는 자리",
+      meaningSauce: "다양한 소스처럼 다양한 문화가 어우러지는 공간",
       placesEyebrow: "지금 머물 수 있는 동네",
-      placesTitle: "용산, 두 골목",
+      placesTitle: "용산, 세 자리",
       placesLead: "지도 위의 점은 동네의 공기만 가리킵니다.",
-      hoodSamgakji: "삼각지",
-      hoodHyochang: "효창공원",
-      spaceSamgakji: "Samgakji · 삼각지",
-      spaceHyochang: "Hyochang · 효창공원",
+      unit1: "1호점",
+      unit2: "2호점",
+      unit3: "3호점",
       noteSamgakji: "남산과 서울 한가운데 가까운, 조용한 골목의 동네.",
       noteHyochang: "효창공원 곁, 햇살이 드는 옥탑의 동네.",
       spacesEyebrow: "공간",
       viewerLoading: "공간을 불러오는 중",
       viewerMore: "3D 뷰어 크게 보기 ↗",
       mapLabel: "용산 동네 지도",
-      viewerAltSamgakji: "삼각지 공간",
-      viewerAltHyochang: "효창공원 공간",
       title: "So's House — We Got This.",
       description:
         "낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자. So's House — We Got This.",
@@ -38,58 +35,55 @@
       spiritP2: "We wanted to be that same steady, prejudice-free landing place in Seoul.",
       meaningSos: "A warm home to land in",
       meaningSosCall: "A steady hand when you need one",
-      meaningSauce: "Where different cultures blend naturally",
+      meaningSauce: "Like different sauces, a space where diverse cultures blend together",
       placesEyebrow: "Neighborhoods you can stay in",
-      placesTitle: "Yongsan, two quiet streets",
+      placesTitle: "Yongsan, three quiet places",
       placesLead: "The marks on the map point only to the feeling of each neighborhood.",
-      hoodSamgakji: "Samgakji",
-      hoodHyochang: "Hyochang Park",
-      spaceSamgakji: "Samgakji",
-      spaceHyochang: "Hyochang Park",
+      unit1: "Unit 1",
+      unit2: "Unit 2",
+      unit3: "Unit 3",
       noteSamgakji: "Quiet neighborhood alleys near Namsan and central Seoul.",
       noteHyochang: "A sunlit rooftop neighborhood near Hyochang Park.",
       spacesEyebrow: "Spaces",
       viewerLoading: "Opening the space",
       viewerMore: "Open the 3D viewer ↗",
       mapLabel: "Yongsan neighborhood map",
-      viewerAltSamgakji: "Samgakji space",
-      viewerAltHyochang: "Hyochang Park space",
       title: "So's House — We Got This.",
       description:
         "Your first days in Seoul — whatever happens, we'll figure it out together.",
     },
   };
 
-  const HOODS = {
-    samgakji: {
-      lat: 37.5347,
-      lng: 126.9731,
+  const UNITS = {
+    unit1: {
+      lat: 37.5356,
+      lng: 126.9736,
       noteKey: "noteSamgakji",
-      zoom: 15,
+      zoom: 16,
     },
-    hyochang: {
+    unit2: {
+      lat: 37.5338,
+      lng: 126.9718,
+      noteKey: "noteSamgakji",
+      zoom: 16,
+    },
+    unit3: {
       lat: 37.5393,
       lng: 126.9614,
       noteKey: "noteHyochang",
-      zoom: 15,
+      zoom: 16,
     },
-  };
-
-  const SPACES = {
-    samgakji: { src: "assets/unit2.glb", altKey: "viewerAltSamgakji" },
-    hyochang: { src: "assets/unit3.glb", altKey: "viewerAltHyochang" },
   };
 
   const state = {
     lang: "ko",
-    hood: "samgakji",
-    space: "samgakji",
+    unit: "unit1",
+    space: "unit1",
   };
 
   const mapEl = document.getElementById("map");
   const noteEl = document.getElementById("hood-note");
-  const viewer = document.getElementById("space-viewer");
-  const viewerStatus = document.getElementById("viewer-status");
+  const viewerCanvas = document.getElementById("space-viewer");
   const markers = {};
   let map;
 
@@ -116,29 +110,40 @@
     });
 
     if (mapEl) mapEl.setAttribute("aria-label", t("mapLabel"));
-    updateHoodNote();
-    if (viewer) viewer.setAttribute("alt", t(SPACES[state.space].altKey));
+    updateUnitNote();
+    updateMarkerLabels();
+    if (viewerCanvas) viewerCanvas.setAttribute("aria-label", t(state.space));
   }
 
-  function updateHoodNote() {
-    noteEl.setAttribute("data-i18n", HOODS[state.hood].noteKey);
-    noteEl.textContent = t(HOODS[state.hood].noteKey);
+  function updateUnitNote() {
+    noteEl.setAttribute("data-i18n", UNITS[state.unit].noteKey);
+    noteEl.textContent = t(UNITS[state.unit].noteKey);
   }
 
-  function setHood(hood, fly) {
-    state.hood = hood;
-    document.querySelectorAll("[data-hood]").forEach(function (btn) {
-      const active = btn.getAttribute("data-hood") === hood;
+  function updateMarkerLabels() {
+    Object.keys(markers).forEach(function (key) {
+      const el = markers[key].getElement();
+      if (!el) return;
+      const label = el.querySelector("em");
+      if (label) label.textContent = t(key);
+      markers[key].options.title = t(key);
+    });
+  }
+
+  function setUnit(unit, fly) {
+    state.unit = unit;
+    document.querySelectorAll("[data-unit]").forEach(function (btn) {
+      const active = btn.getAttribute("data-unit") === unit;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
     Object.keys(markers).forEach(function (key) {
       const el = markers[key].getElement();
-      if (el) el.classList.toggle("is-active", key === hood);
+      if (el) el.classList.toggle("is-active", key === unit);
     });
-    updateHoodNote();
+    updateUnitNote();
     if (fly && map) {
-      map.flyTo([HOODS[hood].lat, HOODS[hood].lng], HOODS[hood].zoom, {
+      map.flyTo([UNITS[unit].lat, UNITS[unit].lng], UNITS[unit].zoom, {
         duration: 0.8,
       });
     }
@@ -151,18 +156,15 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
-    viewerStatus.classList.remove("is-hidden");
-    viewerStatus.setAttribute("data-i18n", "viewerLoading");
-    viewerStatus.textContent = t("viewerLoading");
-    viewer.setAttribute("src", SPACES[space].src);
-    viewer.setAttribute("alt", t(SPACES[space].altKey));
+    if (viewerCanvas) viewerCanvas.setAttribute("aria-label", t(space));
+    if (window.SoHouseViewer) window.SoHouseViewer.show(space);
   }
 
-  function makeIcon(active) {
+  function makeIcon(key, active) {
     return L.divIcon({
       className: "ink-marker" + (active ? " is-active" : ""),
-      html: "<span></span>",
-      iconSize: [12, 12],
+      html: "<span></span><em>" + t(key) + "</em>",
+      iconSize: [56, 28],
       iconAnchor: [6, 6],
     });
   }
@@ -184,21 +186,21 @@
       }).addTo(map);
     }
 
-    Object.keys(HOODS).forEach(function (key) {
-      const marker = L.marker([HOODS[key].lat, HOODS[key].lng], {
-        icon: makeIcon(key === state.hood),
+    Object.keys(UNITS).forEach(function (key) {
+      const marker = L.marker([UNITS[key].lat, UNITS[key].lng], {
+        icon: makeIcon(key, key === state.unit),
         keyboard: true,
-        title: key,
+        title: t(key),
       }).addTo(map);
       marker.on("click", function () {
-        setHood(key, true);
+        setUnit(key, true);
       });
       markers[key] = marker;
     });
 
     const bounds = L.latLngBounds(
-      Object.keys(HOODS).map(function (key) {
-        return [HOODS[key].lat, HOODS[key].lng];
+      Object.keys(UNITS).map(function (key) {
+        return [UNITS[key].lat, UNITS[key].lng];
       })
     );
     map.fitBounds(bounds.pad(0.45));
@@ -207,25 +209,15 @@
     }, 80);
   }
 
-  function initViewer() {
-    if (!viewer) return;
-    viewer.addEventListener("load", function () {
-      viewerStatus.classList.add("is-hidden");
-    });
-    viewer.addEventListener("error", function () {
-      viewerStatus.classList.remove("is-hidden");
-    });
-  }
-
   document.querySelectorAll(".lang-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyLanguage(btn.getAttribute("data-lang"));
     });
   });
 
-  document.querySelectorAll("[data-hood]").forEach(function (btn) {
+  document.querySelectorAll("[data-unit]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      setHood(btn.getAttribute("data-hood"), true);
+      setUnit(btn.getAttribute("data-unit"), true);
     });
   });
 
@@ -237,5 +229,4 @@
 
   applyLanguage("ko");
   initMap();
-  initViewer();
 })();
