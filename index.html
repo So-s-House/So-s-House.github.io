@@ -32,12 +32,35 @@
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="styles.css" />
-    <script
-      type="module"
-      src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
-    ></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
+    <svg class="boil-defs" aria-hidden="true" focusable="false">
+      <filter id="boil-0" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+      </filter>
+      <filter id="boil-1" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+      </filter>
+      <filter id="boil-2" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+      </filter>
+      <filter id="boil-3" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.0" />
+      </filter>
+    </svg>
+
     <a class="skip" href="#welcome" data-i18n="skip">본문으로</a>
 
     <header class="topbar">
@@ -53,47 +76,19 @@
 
     <main>
       <section id="welcome" class="hero">
-        <img
-          class="hero-logo ink"
-          src="assets/logo.png"
-          alt="So's House"
-          width="671"
-          height="671"
-        />
+        <div class="hero-logo-wrap">
+          <img
+            class="hero-logo ink boil"
+            src="assets/logo.png"
+            alt="So's House"
+            width="671"
+            height="671"
+          />
+        </div>
         <p class="slogan">We Got This.</p>
         <p class="hero-sub" data-i18n="heroSub">
           낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자.
         </p>
-
-        <div class="gallery" aria-hidden="false">
-          <figure class="gallery-item">
-            <img
-              class="ink"
-              src="assets/char-bear-student.png"
-              alt=""
-              width="670"
-              height="840"
-            />
-          </figure>
-          <figure class="gallery-item gallery-item-main">
-            <img
-              class="ink"
-              src="assets/char-ox-bear.png"
-              alt=""
-              width="880"
-              height="840"
-            />
-          </figure>
-          <figure class="gallery-item">
-            <img
-              class="ink"
-              src="assets/scene-rooftop-tea.png"
-              alt=""
-              width="540"
-              height="625"
-            />
-          </figure>
-        </div>
       </section>
 
       <section id="spirit" class="spirit">
@@ -118,13 +113,13 @@
             </div>
             <div>
               <dt>Sauce</dt>
-              <dd data-i18n="meaningSauce">서로 다른 문화가 자연스럽게 어우러지는 자리</dd>
+              <dd data-i18n="meaningSauce">다양한 소스처럼 다양한 문화가 어우러지는 공간</dd>
             </div>
           </dl>
         </div>
         <figure class="spirit-art">
           <img
-            class="ink"
+            class="ink boil"
             src="assets/scene-rooftop-tea.png"
             alt=""
             width="540"
@@ -135,29 +130,20 @@
 
       <section id="places" class="places">
         <p class="eyebrow" data-i18n="placesEyebrow">지금 머물 수 있는 동네</p>
-        <h2 data-i18n="placesTitle">용산, 두 골목</h2>
+        <h2 data-i18n="placesTitle">용산, 세 자리</h2>
         <p class="places-lead" data-i18n="placesLead">
           지도 위의 점은 동네의 공기만 가리킵니다.
         </p>
 
-        <div class="pills" role="tablist" aria-label="Neighborhoods">
-          <button
-            type="button"
-            class="pill is-active"
-            data-hood="samgakji"
-            role="tab"
-            aria-selected="true"
-          >
-            <span data-i18n="hoodSamgakji">삼각지</span>
+        <div class="pills" role="tablist" aria-label="Units">
+          <button type="button" class="pill is-active" data-unit="unit1" role="tab" aria-selected="true">
+            <span data-i18n="unit1">1호점</span>
           </button>
-          <button
-            type="button"
-            class="pill"
-            data-hood="hyochang"
-            role="tab"
-            aria-selected="false"
-          >
-            <span data-i18n="hoodHyochang">효창공원</span>
+          <button type="button" class="pill" data-unit="unit2" role="tab" aria-selected="false">
+            <span data-i18n="unit2">2호점</span>
+          </button>
+          <button type="button" class="pill" data-unit="unit3" role="tab" aria-selected="false">
+            <span data-i18n="unit3">3호점</span>
           </button>
         </div>
 
@@ -173,41 +159,38 @@
               <button
                 type="button"
                 class="pill is-active"
-                data-space="samgakji"
+                data-space="unit1"
                 role="tab"
                 aria-selected="true"
-                data-i18n="spaceSamgakji"
+                data-i18n="unit1"
               >
-                Samgakji · 삼각지
+                1호점
               </button>
               <button
                 type="button"
                 class="pill"
-                data-space="hyochang"
+                data-space="unit2"
                 role="tab"
                 aria-selected="false"
-                data-i18n="spaceHyochang"
+                data-i18n="unit2"
               >
-                Hyochang · 효창공원
+                2호점
+              </button>
+              <button
+                type="button"
+                class="pill"
+                data-space="unit3"
+                role="tab"
+                aria-selected="false"
+                data-i18n="unit3"
+              >
+                3호점
               </button>
             </div>
           </div>
 
           <div class="viewer-shell">
-            <model-viewer
-              id="space-viewer"
-              src="assets/unit2.glb"
-              alt="Samgakji space"
-              camera-controls
-              touch-action="pan-y"
-              shadow-intensity="0.55"
-              exposure="1.05"
-              environment-image="neutral"
-              interaction-prompt="none"
-              camera-orbit="35deg 68deg auto"
-              min-camera-orbit="auto auto 40%"
-              max-camera-orbit="auto auto 220%"
-            ></model-viewer>
+            <canvas id="space-viewer" aria-label="1호점"></canvas>
             <p id="viewer-status" class="viewer-status" data-i18n="viewerLoading">공간을 불러오는 중</p>
           </div>
 
@@ -240,5 +223,6 @@
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
     <script src="app.js"></script>
+    <script type="module" src="viewer.js"></script>
   </body>
 </html>
