@@ -2,7 +2,7 @@
 
 Official brand landing page for [So's House](https://so-s-house.github.io/).
 
-A quiet, white-space gallery of the house in Yongsan, Seoul — handmade drawings, two neighborhoods, and a small 3D look at the rooms.
+A quiet, white-space gallery of the house in Yongsan, Seoul — handmade drawings, Samgakji and Hyochang Park, and a small 3D look at the rooms.
 
 ## Local preview
 
