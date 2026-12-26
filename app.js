@@ -16,8 +16,9 @@
       unit1: "1호점",
       unit2: "2호점",
       unit3: "3호점",
-      noteSamgakji: "남산과 서울 한가운데 가까운, 조용한 골목의 동네.",
-      noteHyochang: "효창공원 곁, 햇살이 드는 옥탑의 동네.",
+      noteUnit1: "삼각지 · 용산구 · 삼각지역 도보 3분",
+      noteUnit2: "효창공원 · 용산구 · 효창공원앞역 도보 5분",
+      noteUnit3: "효창공원 · 용산구 · 효창공원앞역 도보 5~7분",
       spacesEyebrow: "공간",
       viewerLoading: "공간을 불러오는 중",
       viewerMore: "3D 뷰어 크게 보기 ↗",
@@ -42,8 +43,9 @@
       unit1: "Unit 1",
       unit2: "Unit 2",
       unit3: "Unit 3",
-      noteSamgakji: "Quiet neighborhood alleys near Namsan and central Seoul.",
-      noteHyochang: "A sunlit rooftop neighborhood near Hyochang Park.",
+      noteUnit1: "Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station",
+      noteUnit2: "Hyochang Park · Yongsan-gu · 5-minute walk from Hyochang Park Station",
+      noteUnit3: "Hyochang Park · Yongsan-gu · 5–7 minute walk from Hyochang Park Station",
       spacesEyebrow: "Spaces",
       viewerLoading: "Opening the space",
       viewerMore: "Open the 3D viewer ↗",
@@ -56,21 +58,21 @@
 
   const UNITS = {
     unit1: {
-      lat: 37.5356,
-      lng: 126.9736,
-      noteKey: "noteSamgakji",
+      lat: 37.533306,
+      lng: 126.9704464,
+      noteKey: "noteUnit1",
       zoom: 16,
     },
     unit2: {
-      lat: 37.5338,
-      lng: 126.9718,
-      noteKey: "noteSamgakji",
+      lat: 37.5359129,
+      lng: 126.9642624,
+      noteKey: "noteUnit2",
       zoom: 16,
     },
     unit3: {
-      lat: 37.5393,
-      lng: 126.9614,
-      noteKey: "noteHyochang",
+      lat: 37.5368698,
+      lng: 126.9581633,
+      noteKey: "noteUnit3",
       zoom: 16,
     },
   };
@@ -130,6 +132,23 @@
     });
   }
 
+  function unitBounds() {
+    return L.latLngBounds(
+      Object.keys(UNITS).map(function (key) {
+        return [UNITS[key].lat, UNITS[key].lng];
+      })
+    );
+  }
+
+  function frameAllUnits() {
+    if (!map) return;
+    map.fitBounds(unitBounds(), {
+      padding: [56, 64],
+      maxZoom: 15,
+      animate: false,
+    });
+  }
+
   function setUnit(unit, fly) {
     state.unit = unit;
     document.querySelectorAll("[data-unit]").forEach(function (btn) {
@@ -172,7 +191,7 @@
   function initMap() {
     if (!window.L || !mapEl) return;
     map = L.map(mapEl, {
-      center: [37.537, 126.968],
+      center: [37.5354, 126.9643],
       zoom: 14,
       scrollWheelZoom: false,
       zoomControl: true,
@@ -198,14 +217,10 @@
       markers[key] = marker;
     });
 
-    const bounds = L.latLngBounds(
-      Object.keys(UNITS).map(function (key) {
-        return [UNITS[key].lat, UNITS[key].lng];
-      })
-    );
-    map.fitBounds(bounds.pad(0.45));
+    frameAllUnits();
     setTimeout(function () {
       map.invalidateSize();
+      frameAllUnits();
     }, 80);
   }
 
