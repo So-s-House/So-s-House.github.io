@@ -133,6 +133,7 @@ button {
 .spirit,
 .places,
 .contact,
+.payment,
 .footer {
   width: min(1080px, calc(100% - 48px));
   margin: 0 auto;
@@ -648,7 +649,8 @@ body.lightbox-open {
   overflow: hidden;
 }
 
-.contact {
+.contact,
+.payment {
   padding: 72px 0 120px;
   border-top: 1px solid var(--line);
   text-align: center;
@@ -674,6 +676,10 @@ body.lightbox-open {
   gap: 18px;
 }
 
+.payment-amount-row {
+  grid-template-columns: 0.7fr 1.3fr;
+}
+
 .field {
   display: grid;
   gap: 8px;
@@ -691,6 +697,7 @@ body.lightbox-open {
 }
 
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   font: inherit;
@@ -715,6 +722,7 @@ body.lightbox-open {
 }
 
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: none;
   border-color: var(--ink);
@@ -781,6 +789,13 @@ body.lightbox-open {
   font-size: 13px;
 }
 
+.payment-note {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 .footer {
   padding: 24px 0 96px;
   border-top: 1px solid var(--line);
@@ -834,15 +849,18 @@ body.lightbox-open {
   .spirit,
   .places,
   .contact,
+  .payment,
   .footer {
     width: min(1080px, calc(100% - 36px));
   }
 
-  .contact {
+  .contact,
+  .payment {
     padding: 56px 0 96px;
   }
 
-  .field-row {
+  .field-row,
+  .payment-amount-row {
     grid-template-columns: 1fr;
   }
 

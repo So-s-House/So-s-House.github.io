@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261227-1" />
+    <link rel="stylesheet" href="styles.css?v=20261227-2" />
     <script type="importmap">
       {
         "imports": {
@@ -85,6 +85,7 @@
       </a>
       <div class="topbar-actions">
         <a class="topbar-link" href="#contact" data-i18n="navContact">Contact</a>
+        <a class="topbar-link" href="#payment" data-i18n="navPayment">Payment</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
           <span class="lang-sep" aria-hidden="true">/</span>
@@ -437,6 +438,103 @@
           <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
         </form>
       </section>
+
+      <section id="payment" class="payment">
+        <p class="eyebrow" data-i18n="paymentEyebrow">Payment</p>
+        <h2 data-i18n="paymentTitle">Pay with PayPal</h2>
+        <p class="contact-lead" data-i18n="paymentLead">
+          For international guests — enter the agreed amount to pay securely via PayPal or overseas card.
+        </p>
+
+        <form
+          id="paypal-form"
+          class="contact-form"
+          action="https://www.paypal.com/cgi-bin/webscr"
+          method="post"
+          target="_blank"
+        >
+          <input type="hidden" name="cmd" value="_xclick" />
+          <input type="hidden" name="business" value="thquddnr123@gmail.com" />
+          <input type="hidden" name="item_name" id="paypal-item-name" value="So's House Payment" />
+          <input type="hidden" name="no_shipping" value="1" />
+          <input type="hidden" name="charset" value="utf-8" />
+          <input type="hidden" name="return" value="https://so-s-house.github.io/#payment" />
+          <input type="hidden" name="cancel_return" value="https://so-s-house.github.io/#payment" />
+
+          <div class="field">
+            <span class="field-label" data-i18n="paymentUnit">Space / Purpose</span>
+            <div class="pills contact-units" role="group" aria-label="Space or purpose" data-i18n-aria="paymentUnit">
+              <button type="button" class="pill is-active" data-pay-unit="deposit" aria-pressed="true" data-i18n="paymentDeposit">
+                Deposit / Stay
+              </button>
+              <button type="button" class="pill" data-pay-unit="unit1" aria-pressed="false" data-i18n="unit1">
+                Unit 1
+              </button>
+              <button type="button" class="pill" data-pay-unit="unit2" aria-pressed="false" data-i18n="unit2">
+                Unit 2
+              </button>
+              <button type="button" class="pill" data-pay-unit="unit3" aria-pressed="false" data-i18n="unit3">
+                Unit 3
+              </button>
+            </div>
+          </div>
+
+          <div class="field-row payment-amount-row">
+            <label class="field">
+              <span class="field-label" data-i18n="paymentCurrency">Currency</span>
+              <select name="currency_code" id="paypal-currency">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="CAD">CAD (C$)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="paymentAmount">Amount</span>
+              <input
+                type="number"
+                name="amount"
+                id="paypal-amount"
+                min="1"
+                step="any"
+                inputmode="decimal"
+                required
+                placeholder="e.g. 100"
+                data-i18n-placeholder="paymentAmountPh"
+              />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label" data-i18n="paymentMemo">Guest name / Note (optional)</span>
+            <input
+              type="text"
+              id="paypal-memo"
+              maxlength="80"
+              placeholder="e.g. Alex — March deposit"
+              data-i18n-placeholder="paymentMemoPh"
+            />
+          </label>
+
+          <div class="contact-actions">
+            <button type="submit" class="contact-submit" data-i18n="paymentSubmit">
+              Pay with PayPal ↗
+            </button>
+            <div class="contact-direct">
+              <span>thquddnr123@gmail.com</span>
+              <button type="button" id="copy-paypal" class="contact-copy" data-i18n="paymentCopy">
+                Copy PayPal
+              </button>
+            </div>
+          </div>
+
+          <p class="payment-note" data-i18n="paymentNote">
+            International payments only (PayPal · Visa / Mastercard / Amex). Please confirm your dates with us before paying.
+          </p>
+        </form>
+      </section>
     </main>
 
     <div id="lightbox" class="lightbox" hidden>
@@ -467,7 +565,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261227-1"></script>
+    <script src="app.js?v=20261227-2"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
   </body>
 </html>

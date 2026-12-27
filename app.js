@@ -53,6 +53,22 @@
       contactCopied: "복사됨",
       contactOpened: "메일 앱을 열고 있습니다. 열리지 않으면 이메일 주소를 복사해 보내주세요.",
       contactSubject: "[So's House 문의]",
+      navPayment: "결제",
+      paymentEyebrow: "해외 결제",
+      paymentTitle: "PayPal 간편결제",
+      paymentLead:
+        "해외 게스트를 위한 간편결제입니다. 안내받은 금액을 입력하면 PayPal 또는 해외 카드로 바로 결제할 수 있습니다.",
+      paymentUnit: "공간 / 용도",
+      paymentDeposit: "예약금 / 숙박비",
+      paymentCurrency: "통화",
+      paymentAmount: "결제 금액",
+      paymentAmountPh: "예: 100",
+      paymentMemo: "게스트 이름 / 메모 (선택)",
+      paymentMemoPh: "예: Alex — 3월 예약금",
+      paymentSubmit: "PayPal로 결제하기 ↗",
+      paymentCopy: "계정 복사",
+      paymentNote:
+        "해외 결제 전용입니다(PayPal · Visa / Mastercard / Amex). 결제 전 문의하기를 통해 일정을 먼저 확인해 주세요.",
       mapLabel: "용산 동네 지도",
       title: "So's House — We Got This.",
       description:
@@ -111,6 +127,22 @@
       contactCopied: "Copied",
       contactOpened: "Opening your mail app. If it didn't open, copy the email address to write directly.",
       contactSubject: "[So's House Inquiry]",
+      navPayment: "Payment",
+      paymentEyebrow: "Payment",
+      paymentTitle: "Pay with PayPal",
+      paymentLead:
+        "For international guests — enter the agreed amount to pay securely via PayPal or overseas card.",
+      paymentUnit: "Space / Purpose",
+      paymentDeposit: "Deposit / Stay",
+      paymentCurrency: "Currency",
+      paymentAmount: "Amount",
+      paymentAmountPh: "e.g. 100",
+      paymentMemo: "Guest name / Note (optional)",
+      paymentMemoPh: "e.g. Alex — March deposit",
+      paymentSubmit: "Pay with PayPal ↗",
+      paymentCopy: "Copy PayPal",
+      paymentNote:
+        "International payments only (PayPal · Visa / Mastercard / Amex). Please confirm your dates with us before paying.",
       mapLabel: "Yongsan neighborhood map",
       title: "So's House — We Got This.",
       description:
@@ -432,7 +464,6 @@
   const copyEmailBtn = document.getElementById("copy-email");
   const CONTACT_EMAIL = "soshouse.kr@gmail.com";
   let contactUnit = "any";
-  let copyTimer = 0;
 
   document.querySelectorAll("[data-contact-unit]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -477,38 +508,84 @@
     });
   }
 
-  function markEmailCopied() {
-    if (!copyEmailBtn) return;
-    copyEmailBtn.textContent = t("contactCopied");
-    copyEmailBtn.classList.add("is-copied");
-    clearTimeout(copyTimer);
-    copyTimer = setTimeout(function () {
-      copyEmailBtn.textContent = t("contactCopy");
-      copyEmailBtn.classList.remove("is-copied");
-    }, 2000);
+  function copyText(text, btn, defaultKey) {
+    function markCopied() {
+      if (!btn) return;
+      btn.textContent = t("contactCopied");
+      btn.classList.add("is-copied");
+      clearTimeout(Number(btn.dataset.copyTimer || 0));
+      btn.dataset.copyTimer = String(
+        setTimeout(function () {
+          btn.textContent = t(defaultKey);
+          btn.classList.remove("is-copied");
+        }, 2000)
+      );
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied, function () {
+        window.prompt(text, text);
+      });
+    } else {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.opacity = "0";
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand("copy");
+        markCopied();
+      } finally {
+        document.body.removeChild(helper);
+      }
+    }
   }
 
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(CONTACT_EMAIL).then(markEmailCopied, function () {
-          window.prompt(CONTACT_EMAIL, CONTACT_EMAIL);
-        });
-      } else {
-        const helper = document.createElement("textarea");
-        helper.value = CONTACT_EMAIL;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        try {
-          document.execCommand("copy");
-          markEmailCopied();
-        } finally {
-          document.body.removeChild(helper);
-        }
-      }
+      copyText(CONTACT_EMAIL, copyEmailBtn, "contactCopy");
+    });
+  }
+
+  const paypalForm = document.getElementById("paypal-form");
+  const paypalItemName = document.getElementById("paypal-item-name");
+  const paypalMemo = document.getElementById("paypal-memo");
+  const copyPaypalBtn = document.getElementById("copy-paypal");
+  const PAYPAL_EMAIL = "thquddnr123@gmail.com";
+  let payUnit = "deposit";
+
+  const PAY_UNIT_LABELS = {
+    deposit: "Deposit / Stay",
+    unit1: "Unit 1",
+    unit2: "Unit 2",
+    unit3: "Unit 3",
+  };
+
+  document.querySelectorAll("[data-pay-unit]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      payUnit = btn.getAttribute("data-pay-unit") || "deposit";
+      document.querySelectorAll("[data-pay-unit]").forEach(function (other) {
+        const active = other === btn;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    });
+  });
+
+  if (paypalForm && paypalItemName) {
+    paypalForm.addEventListener("submit", function () {
+      const unitLabel = PAY_UNIT_LABELS[payUnit] || "Stay";
+      const memo = paypalMemo ? paypalMemo.value.trim() : "";
+      paypalItemName.value =
+        "So's House — " + unitLabel + (memo ? " (" + memo + ")" : "");
+    });
+  }
+
+  if (copyPaypalBtn) {
+    copyPaypalBtn.addEventListener("click", function () {
+      copyText(PAYPAL_EMAIL, copyPaypalBtn, "paymentCopy");
     });
   }
 
