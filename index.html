@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>So's House — We Got This.</title>
     <meta
       name="description"
-      content="낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자. So's House — We Got This."
+      content="Your first days in Seoul — whatever happens, we'll figure it out together."
     />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="assets/logo-mark.png" type="image/png" />
@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261226-5" />
+    <link rel="stylesheet" href="styles.css?v=20261227-1" />
     <script type="importmap">
       {
         "imports": {
@@ -77,16 +77,19 @@
       </filter>
     </svg>
 
-    <a class="skip" href="#welcome" data-i18n="skip">본문으로</a>
+    <a class="skip" href="#welcome" data-i18n="skip">Skip to content</a>
 
     <header class="topbar">
       <a class="brand-mark" href="#welcome" aria-label="So's House">
         <img src="assets/logo-mark.png" alt="" width="1080" height="1080" />
       </a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true">KR</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="#contact" data-i18n="navContact">Contact</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+        </div>
       </div>
     </header>
 
@@ -103,33 +106,33 @@
         </div>
         <p class="slogan">We Got This.</p>
         <p class="hero-sub" data-i18n="heroSub">
-          낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자.
+          Your first days in Seoul — whatever happens, we'll figure it out together.
         </p>
       </section>
 
       <section id="spirit" class="spirit">
         <div class="spirit-copy">
-          <p class="eyebrow" data-i18n="spiritEyebrow">우리가 시작된 마음</p>
-          <h2 data-i18n="spiritTitle">서울에 처음 닿는 날의 자리</h2>
+          <p class="eyebrow" data-i18n="spiritEyebrow">The feeling we started from</p>
+          <h2 data-i18n="spiritTitle">A place for the day you first arrive</h2>
           <p data-i18n="spiritP1">
-            낯선 도시에서, 누군가의 조용한 친절이 얼마나 큰 힘이 되는지 기억합니다.
+            We remember how much a stranger's quiet kindness meant in unfamiliar cities.
           </p>
           <p data-i18n="spiritP2">
-            서울에 막 도착한 날에도, 편견 없이 기대어 쉴 수 있는 자리가 되고 싶었습니다.
+            We wanted to be that same steady, prejudice-free landing place in Seoul.
           </p>
 
           <dl class="meanings">
             <div>
               <dt>So's</dt>
-              <dd data-i18n="meaningSos">따뜻한 호스트의 집</dd>
+              <dd data-i18n="meaningSos">A warm home to land in</dd>
             </div>
             <div>
               <dt>SOS</dt>
-              <dd data-i18n="meaningSosCall">낯선 도시에서 도움이 필요할 때 가장 먼저 떠올리는 곳</dd>
+              <dd data-i18n="meaningSosCall">A steady hand when you need one</dd>
             </div>
             <div>
               <dt>Sauce</dt>
-              <dd data-i18n="meaningSauce">다양한 소스처럼 다양한 문화가 어우러지는 공간</dd>
+              <dd data-i18n="meaningSauce">Like different sauces, a space where diverse cultures blend together</dd>
             </div>
           </dl>
         </div>
@@ -145,32 +148,32 @@
       </section>
 
       <section id="places" class="places">
-        <p class="eyebrow" data-i18n="placesEyebrow">지금 머물 수 있는 동네</p>
-        <h2 data-i18n="placesTitle">용산, 세 자리</h2>
+        <p class="eyebrow" data-i18n="placesEyebrow">Neighborhoods you can stay in</p>
+        <h2 data-i18n="placesTitle">Yongsan, three quiet places</h2>
         <p class="places-lead" data-i18n="placesLead">
-          지도 위의 점은 동네의 공기만 가리킵니다.
+          The marks on the map point only to the feeling of each neighborhood.
         </p>
 
         <div class="pills" role="tablist" aria-label="Units">
           <button type="button" class="pill is-active" data-unit="unit1" role="tab" aria-selected="true">
-            <span data-i18n="unit1">1호점</span>
+            <span data-i18n="unit1">Unit 1</span>
           </button>
           <button type="button" class="pill" data-unit="unit2" role="tab" aria-selected="false">
-            <span data-i18n="unit2">2호점</span>
+            <span data-i18n="unit2">Unit 2</span>
           </button>
           <button type="button" class="pill" data-unit="unit3" role="tab" aria-selected="false">
-            <span data-i18n="unit3">3호점</span>
+            <span data-i18n="unit3">Unit 3</span>
           </button>
         </div>
 
         <div id="map" class="map" role="application" aria-label="Yongsan neighborhood map"></div>
         <p id="hood-note" class="hood-note" data-i18n="noteUnit1">
-          삼각지 · 용산구 · 삼각지역 도보 3분
+          Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station
         </p>
 
         <div class="viewer-block">
           <div class="viewer-head">
-            <p class="eyebrow" data-i18n="spacesEyebrow">공간</p>
+            <p class="eyebrow" data-i18n="spacesEyebrow">Spaces</p>
             <div class="pills" role="tablist" aria-label="3D spaces">
               <button
                 type="button"
@@ -180,7 +183,7 @@
                 aria-selected="true"
                 data-i18n="unit1"
               >
-                1호점
+                Unit 1
               </button>
               <button
                 type="button"
@@ -190,7 +193,7 @@
                 aria-selected="false"
                 data-i18n="unit2"
               >
-                2호점
+                Unit 2
               </button>
               <button
                 type="button"
@@ -200,14 +203,14 @@
                 aria-selected="false"
                 data-i18n="unit3"
               >
-                3호점
+                Unit 3
               </button>
             </div>
           </div>
 
           <div class="viewer-shell">
-            <canvas id="space-viewer" aria-label="1호점"></canvas>
-            <p id="viewer-status" class="viewer-status" data-i18n="viewerLoading">공간을 불러오는 중</p>
+            <canvas id="space-viewer" aria-label="Unit 1"></canvas>
+            <p id="viewer-status" class="viewer-status" data-i18n="viewerLoading">Opening the space</p>
           </div>
 
           <a
@@ -216,11 +219,11 @@
             target="_blank"
             rel="noopener noreferrer"
             data-i18n="viewerMore"
-            >3D 뷰어 크게 보기 ↗</a
+            >Open the 3D viewer ↗</a
           >
         </div>
 
-        <div class="album" id="album" data-i18n-aria="galleryLabel" aria-label="사진">
+        <div class="album" id="album" data-i18n-aria="galleryLabel" aria-label="Photos">
           <div class="hang-row" data-row="1">
             <div class="hang-scroll">
               <svg class="hang-string crayon-boil" viewBox="0 0 1000 72" width="1000" height="72" preserveAspectRatio="none" aria-hidden="true">
@@ -237,7 +240,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit1-1.jpg" alt="1호점 삼각지 햇살 드는 아늑한 방" width="1200" height="802" />
+                    <img src="assets/gallery/unit1-1.jpg" alt="Unit 1 · Cozy sunlit room in Samgakji" width="1200" height="802" />
                   </span>
                 </button>
                 <button type="button" class="polaroid" data-photo="1" style="--tilt: 2.1deg">
@@ -250,7 +253,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit2-1.jpg" alt="2호점 효창공원 햇살 거실" width="1200" height="800" />
+                    <img src="assets/gallery/unit2-1.jpg" alt="Unit 2 · Sunlit living room in Hyochang" width="1200" height="800" />
                   </span>
                 </button>
                 <button type="button" class="polaroid" data-photo="2" style="--tilt: -1.5deg">
@@ -263,7 +266,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit3-1.jpg" alt="3호점 효창공원 아늑한 방" width="1200" height="900" />
+                    <img src="assets/gallery/unit3-1.jpg" alt="Unit 3 · Cozy room in Hyochang" width="1200" height="900" />
                   </span>
                 </button>
                 <button type="button" class="polaroid" data-photo="3" style="--tilt: 2.4deg">
@@ -276,7 +279,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit1-3.jpg" alt="1호점 햇살이 길게 드는 베란다" width="1200" height="802" />
+                    <img src="assets/gallery/unit1-3.jpg" alt="Unit 1 · Sunlit veranda in Samgakji" width="1200" height="802" />
                   </span>
                 </button>
               </div>
@@ -299,7 +302,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit1-2.jpg" alt="1호점 창가에 놓인 포근한 침대" width="1200" height="801" />
+                    <img src="assets/gallery/unit1-2.jpg" alt="Unit 1 · Soft bed beside the window" width="1200" height="801" />
                   </span>
                 </button>
                 <button type="button" class="polaroid" data-photo="5" style="--tilt: 2.1deg">
@@ -312,7 +315,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit2-2.jpg" alt="2호점 창가 소파와 침실" width="1200" height="800" />
+                    <img src="assets/gallery/unit2-2.jpg" alt="Unit 2 · Window seat and bedroom" width="1200" height="800" />
                   </span>
                 </button>
                 <button type="button" class="polaroid" data-photo="6" style="--tilt: -1.5deg">
@@ -325,7 +328,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit2-3.jpg" alt="2호점 옥상에서 보는 서울 하늘" width="1200" height="800" />
+                    <img src="assets/gallery/unit2-3.jpg" alt="Unit 2 · Rooftop view over Seoul" width="1200" height="800" />
                   </span>
                 </button>
                 <button type="button" class="polaroid" data-photo="7" style="--tilt: 2.4deg">
@@ -338,7 +341,7 @@
                     </svg>
                   </span>
                   <span class="polaroid-photo">
-                    <img src="assets/gallery/unit3-2.jpg" alt="3호점 책상과 침대가 있는 방" width="1200" height="900" />
+                    <img src="assets/gallery/unit3-2.jpg" alt="Unit 3 · Desk and bed in the quiet room" width="1200" height="900" />
                   </span>
                 </button>
               </div>
@@ -346,17 +349,105 @@
           </div>
         </div>
       </section>
+
+      <section id="contact" class="contact">
+        <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+        <h2 data-i18n="contactTitle">Say hello</h2>
+        <p class="contact-lead" data-i18n="contactLead">
+          Questions about a room, dates, or settling into Seoul — write to us anytime.
+        </p>
+
+        <form id="contact-form" class="contact-form">
+          <div class="field">
+            <span class="field-label" data-i18n="contactUnit">Space of interest</span>
+            <div class="pills contact-units" role="group" aria-label="Space of interest" data-i18n-aria="contactUnit">
+              <button type="button" class="pill is-active" data-contact-unit="any" aria-pressed="true" data-i18n="contactUnitAny">
+                Not sure yet
+              </button>
+              <button type="button" class="pill" data-contact-unit="unit1" aria-pressed="false" data-i18n="unit1">
+                Unit 1
+              </button>
+              <button type="button" class="pill" data-contact-unit="unit2" aria-pressed="false" data-i18n="unit2">
+                Unit 2
+              </button>
+              <button type="button" class="pill" data-contact-unit="unit3" aria-pressed="false" data-i18n="unit3">
+                Unit 3
+              </button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label" data-i18n="contactName">Name</span>
+              <input
+                type="text"
+                name="name"
+                autocomplete="name"
+                required
+                placeholder="Your name"
+                data-i18n-placeholder="contactNamePh"
+              />
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="contactEmail">Email</span>
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+                placeholder="you@example.com"
+                data-i18n-placeholder="contactEmailPh"
+              />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label" data-i18n="contactDates">Preferred dates (optional)</span>
+            <input
+              type="text"
+              name="dates"
+              placeholder="e.g. March – June 2027"
+              data-i18n-placeholder="contactDatesPh"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label" data-i18n="contactMessage">Message</span>
+            <textarea
+              name="message"
+              rows="4"
+              required
+              placeholder="Tell us a little about your stay or anything you'd like to ask."
+              data-i18n-placeholder="contactMessagePh"
+            ></textarea>
+          </label>
+
+          <div class="contact-actions">
+            <button type="submit" class="contact-submit" data-i18n="contactSubmit">
+              Send via email ↗
+            </button>
+            <div class="contact-direct">
+              <span>soshouse.kr@gmail.com</span>
+              <button type="button" id="copy-email" class="contact-copy" data-i18n="contactCopy">
+                Copy email
+              </button>
+            </div>
+          </div>
+
+          <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
 
     <div id="lightbox" class="lightbox" hidden>
       <button type="button" class="lightbox-backdrop" data-lightbox-close aria-label="Close"></button>
-      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="사진">
-        <button type="button" class="lightbox-close" data-lightbox-close data-i18n="lightboxClose">닫기</button>
-        <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev data-i18n="lightboxPrev">이전</button>
+      <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photos">
+        <button type="button" class="lightbox-close" data-lightbox-close data-i18n="lightboxClose">Close</button>
+        <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev data-i18n="lightboxPrev">Previous</button>
         <figure class="lightbox-figure">
           <img id="lightbox-image" alt="" />
         </figure>
-        <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next data-i18n="lightboxNext">다음</button>
+        <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next data-i18n="lightboxNext">Next</button>
       </div>
     </div>
 
@@ -376,7 +467,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261226-5"></script>
+    <script src="app.js?v=20261227-1"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
   </body>
 </html>

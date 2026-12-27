@@ -34,6 +34,25 @@
       lightboxClose: "닫기",
       lightboxPrev: "이전",
       lightboxNext: "다음",
+      navContact: "문의하기",
+      contactEyebrow: "문의하기",
+      contactTitle: "편하게 물어보세요",
+      contactLead: "방, 입주 일정, 서울에서의 첫날에 대해 궁금한 점이 있다면 언제든 남겨주세요.",
+      contactUnit: "관심 있는 공간",
+      contactUnitAny: "아직 미정",
+      contactName: "이름",
+      contactNamePh: "이름을 알려주세요",
+      contactEmail: "이메일",
+      contactEmailPh: "you@example.com",
+      contactDates: "희망 기간 (선택)",
+      contactDatesPh: "예: 2027년 3월 ~ 6월",
+      contactMessage: "문의 내용",
+      contactMessagePh: "머무실 일정이나 궁금한 점을 편하게 적어주세요.",
+      contactSubmit: "메일로 문의 보내기 ↗",
+      contactCopy: "이메일 복사",
+      contactCopied: "복사됨",
+      contactOpened: "메일 앱을 열고 있습니다. 열리지 않으면 이메일 주소를 복사해 보내주세요.",
+      contactSubject: "[So's House 문의]",
       mapLabel: "용산 동네 지도",
       title: "So's House — We Got This.",
       description:
@@ -73,6 +92,25 @@
       lightboxClose: "Close",
       lightboxPrev: "Previous",
       lightboxNext: "Next",
+      navContact: "Contact",
+      contactEyebrow: "Contact",
+      contactTitle: "Say hello",
+      contactLead: "Questions about a room, dates, or settling into Seoul — write to us anytime.",
+      contactUnit: "Space of interest",
+      contactUnitAny: "Not sure yet",
+      contactName: "Name",
+      contactNamePh: "Your name",
+      contactEmail: "Email",
+      contactEmailPh: "you@example.com",
+      contactDates: "Preferred dates (optional)",
+      contactDatesPh: "e.g. March – June 2027",
+      contactMessage: "Message",
+      contactMessagePh: "Tell us a little about your stay or anything you'd like to ask.",
+      contactSubmit: "Send via email ↗",
+      contactCopy: "Copy email",
+      contactCopied: "Copied",
+      contactOpened: "Opening your mail app. If it didn't open, copy the email address to write directly.",
+      contactSubject: "[So's House Inquiry]",
       mapLabel: "Yongsan neighborhood map",
       title: "So's House — We Got This.",
       description:
@@ -102,7 +140,7 @@
   };
 
   const state = {
-    lang: "ko",
+    lang: "en",
     unit: "unit1",
     space: "unit1",
   };
@@ -118,7 +156,7 @@
   }
 
   function applyLanguage(lang) {
-    state.lang = lang === "en" ? "en" : "ko";
+    state.lang = lang === "ko" ? "ko" : "en";
     document.documentElement.lang = state.lang;
     document.title = t("title");
     const desc = document.querySelector('meta[name="description"]');
@@ -132,6 +170,11 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
       const key = node.getAttribute("data-i18n-aria");
       if (STRINGS[state.lang][key]) node.setAttribute("aria-label", STRINGS[state.lang][key]);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (node) {
+      const key = node.getAttribute("data-i18n-placeholder");
+      if (STRINGS[state.lang][key]) node.setAttribute("placeholder", STRINGS[state.lang][key]);
     });
 
     document.querySelectorAll(".lang-btn").forEach(function (btn) {
@@ -384,10 +427,95 @@
     if (event.key === "ArrowRight") stepLightbox(1);
   });
 
+  const contactForm = document.getElementById("contact-form");
+  const contactStatus = document.getElementById("contact-status");
+  const copyEmailBtn = document.getElementById("copy-email");
+  const CONTACT_EMAIL = "soshouse.kr@gmail.com";
+  let contactUnit = "any";
+  let copyTimer = 0;
+
+  document.querySelectorAll("[data-contact-unit]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      contactUnit = btn.getAttribute("data-contact-unit") || "any";
+      document.querySelectorAll("[data-contact-unit]").forEach(function (other) {
+        const active = other === btn;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    });
+  });
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const dates = String(data.get("dates") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      const unitLabel = contactUnit === "any" ? t("contactUnitAny") : t(contactUnit);
+
+      const subject = t("contactSubject") + " " + unitLabel + (name ? " — " + name : "");
+      const lines = [
+        t("contactUnit") + ": " + unitLabel,
+        t("contactName") + ": " + name,
+        t("contactEmail") + ": " + email,
+      ];
+      if (dates) lines.push(t("contactDates") + ": " + dates);
+      lines.push("", message);
+
+      const mailto =
+        "mailto:" +
+        CONTACT_EMAIL +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(lines.join("\n"));
+
+      if (contactStatus) contactStatus.textContent = t("contactOpened");
+      window.location.href = mailto;
+    });
+  }
+
+  function markEmailCopied() {
+    if (!copyEmailBtn) return;
+    copyEmailBtn.textContent = t("contactCopied");
+    copyEmailBtn.classList.add("is-copied");
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      copyEmailBtn.textContent = t("contactCopy");
+      copyEmailBtn.classList.remove("is-copied");
+    }, 2000);
+  }
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CONTACT_EMAIL).then(markEmailCopied, function () {
+          window.prompt(CONTACT_EMAIL, CONTACT_EMAIL);
+        });
+      } else {
+        const helper = document.createElement("textarea");
+        helper.value = CONTACT_EMAIL;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand("copy");
+          markEmailCopied();
+        } finally {
+          document.body.removeChild(helper);
+        }
+      }
+    });
+  }
+
   window.addEventListener("resize", alignHangingPhotos);
   window.addEventListener("load", alignHangingPhotos);
 
-  applyLanguage("ko");
+  applyLanguage("en");
   initMap();
   alignHangingPhotos();
   requestAnimationFrame(alignHangingPhotos);
