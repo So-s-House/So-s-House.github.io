@@ -55,9 +55,13 @@
       contactSubject: "[So's House 문의]",
       navPayment: "결제",
       paymentEyebrow: "해외 결제",
-      paymentTitle: "PayPal 간편결제",
+      paymentTitle: "해외 간편결제",
       paymentLead:
-        "해외 게스트를 위한 간편결제입니다. 안내받은 금액을 입력하면 PayPal 또는 해외 카드로 바로 결제할 수 있습니다.",
+        "편하신 결제 방식을 선택하세요 — PayPal · 해외 카드, Wise · 은행 송금, Alipay · WeChat Pay를 지원합니다.",
+      paymentMethodsLabel: "결제 수단",
+      payTabPaypal: "PayPal · 해외카드",
+      payTabTransfer: "Wise · 계좌송금",
+      payTabAsian: "Alipay · WeChat Pay",
       paymentUnit: "공간 / 용도",
       paymentDeposit: "예약금 / 숙박비",
       paymentCurrency: "통화",
@@ -69,6 +73,24 @@
       paymentCopy: "계정 복사",
       paymentNote:
         "해외 결제 전용입니다(PayPal · Visa / Mastercard / Amex). 결제 전 문의하기를 통해 일정을 먼저 확인해 주세요.",
+      transferTitle: "Wise · Revolut · 해외 및 국내 계좌송금",
+      transferDesc:
+        "보증금이나 월세처럼 금액이 큰 경우 카드 수수료 부담 없이 송금할 수 있습니다. 일정 확정 시 바로 송금 계좌/Wise 정보를 안내해 드립니다.",
+      transferBullet1: "Wise · Revolut 앱에서 한국 원화 계좌로 간편 송금",
+      transferBullet2: "해외 SWIFT 송금 및 국내 은행 계좌이체 모두 지원",
+      transferBullet3: "보증금·장기 월세 결제 시 카드 수수료 부담 없음",
+      transferAction: "송금 계좌 안내 요청하기",
+      transferActionDirect: "Wise로 바로 송금하기 ↗",
+      transferPrefill: "Wise / 계좌송금으로 결제하고 싶습니다. 송금 계좌 정보를 안내해 주세요.",
+      asianTitle: "Alipay+ · WeChat Pay",
+      asianDesc:
+        "중국·홍콩 및 동남아시아 게스트를 위한 모바일 간편결제입니다. 일정을 남겨주시면 Alipay / WeChat Pay 전용 결제 링크를 보내드립니다.",
+      asianBullet1: "Alipay 및 Alipay+ 제휴 월렛 지원",
+      asianBullet2: "WeChat Pay 모바일 결제 링크 또는 QR 코드 제공",
+      asianBullet3: "결제 전 숙박 일정과 정확한 금액을 미리 확인",
+      asianAction: "Alipay / WeChat Pay 결제 링크 요청",
+      asianActionDirect: "Alipay / WeChat Pay로 결제하기 ↗",
+      asianPrefill: "Alipay / WeChat Pay로 결제하고 싶습니다. 결제 링크를 보내주세요.",
       mapLabel: "용산 동네 지도",
       title: "So's House — We Got This.",
       description:
@@ -129,9 +151,13 @@
       contactSubject: "[So's House Inquiry]",
       navPayment: "Payment",
       paymentEyebrow: "Payment",
-      paymentTitle: "Pay with PayPal",
+      paymentTitle: "International payments",
       paymentLead:
-        "For international guests — enter the agreed amount to pay securely via PayPal or overseas card.",
+        "Choose the payment method most comfortable for you — PayPal, overseas transfer, or Alipay / WeChat Pay.",
+      paymentMethodsLabel: "Payment methods",
+      payTabPaypal: "PayPal · Cards",
+      payTabTransfer: "Wise · Bank Transfer",
+      payTabAsian: "Alipay · WeChat Pay",
       paymentUnit: "Space / Purpose",
       paymentDeposit: "Deposit / Stay",
       paymentCurrency: "Currency",
@@ -143,6 +169,24 @@
       paymentCopy: "Copy PayPal",
       paymentNote:
         "International payments only (PayPal · Visa / Mastercard / Amex). Please confirm your dates with us before paying.",
+      transferTitle: "Wise · Revolut · Overseas & Korean Bank Transfer",
+      transferDesc:
+        "Recommended for deposits and monthly stays with lower transfer fees. We share our Korean bank / Wise transfer details as soon as your dates are confirmed.",
+      transferBullet1: "Wise & Revolut — send directly to our KRW bank account from your app",
+      transferBullet2: "Overseas SWIFT & domestic Korean bank transfer supported",
+      transferBullet3: "No card surcharge for deposits and long-term rent",
+      transferAction: "Request transfer details",
+      transferActionDirect: "Pay with Wise ↗",
+      transferPrefill: "Hi, I'd like to pay via Wise / Bank Transfer. Could you share the transfer details?",
+      asianTitle: "Alipay+ · WeChat Pay",
+      asianDesc:
+        "Convenient mobile checkout for guests from China, Hong Kong, and Southeast Asia. Tell us your stay details and we will send a dedicated Alipay or WeChat Pay checkout link.",
+      asianBullet1: "Alipay & Alipay+ partner wallets supported",
+      asianBullet2: "WeChat Pay mobile checkout link or QR code",
+      asianBullet3: "Exact stay amount confirmed in advance before payment",
+      asianAction: "Request Alipay / WeChat Pay link",
+      asianActionDirect: "Pay with Alipay / WeChat Pay ↗",
+      asianPrefill: "Hi, I'd like to pay via Alipay / WeChat Pay. Could you send me a payment link?",
       mapLabel: "Yongsan neighborhood map",
       title: "So's House — We Got This.",
       description:
@@ -549,11 +593,18 @@
     });
   }
 
+  const PAYMENT_CONFIG = {
+    paypalEmail: "thquddnr123@gmail.com",
+    wiseLink: "",
+    alipayWechatLink: "",
+  };
+
   const paypalForm = document.getElementById("paypal-form");
   const paypalItemName = document.getElementById("paypal-item-name");
   const paypalMemo = document.getElementById("paypal-memo");
   const copyPaypalBtn = document.getElementById("copy-paypal");
-  const PAYPAL_EMAIL = "thquddnr123@gmail.com";
+  const transferActionBtn = document.getElementById("transfer-action");
+  const asianpayActionBtn = document.getElementById("asianpay-action");
   let payUnit = "deposit";
 
   const PAY_UNIT_LABELS = {
@@ -562,6 +613,24 @@
     unit2: "Unit 2",
     unit3: "Unit 3",
   };
+
+  function setPayMethod(method) {
+    document.querySelectorAll("[data-pay-method]").forEach(function (btn) {
+      const active = btn.getAttribute("data-pay-method") === method;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    ["paypal", "transfer", "asianpay"].forEach(function (key) {
+      const panel = document.getElementById("pay-panel-" + key);
+      if (panel) panel.hidden = key !== method;
+    });
+  }
+
+  document.querySelectorAll("[data-pay-method]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setPayMethod(btn.getAttribute("data-pay-method") || "paypal");
+    });
+  });
 
   document.querySelectorAll("[data-pay-unit]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -585,7 +654,49 @@
 
   if (copyPaypalBtn) {
     copyPaypalBtn.addEventListener("click", function () {
-      copyText(PAYPAL_EMAIL, copyPaypalBtn, "paymentCopy");
+      copyText(PAYMENT_CONFIG.paypalEmail, copyPaypalBtn, "paymentCopy");
+    });
+  }
+
+  function jumpToContactWithNote(noteKey) {
+    const contactSection = document.getElementById("contact");
+    const msgField = contactForm ? contactForm.querySelector('textarea[name="message"]') : null;
+    if (msgField) {
+      msgField.value = t(noteKey);
+    }
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
+    if (msgField) {
+      setTimeout(function () {
+        msgField.focus();
+      }, 350);
+    }
+  }
+
+  if (transferActionBtn) {
+    if (PAYMENT_CONFIG.wiseLink) {
+      transferActionBtn.setAttribute("data-i18n", "transferActionDirect");
+    }
+    transferActionBtn.addEventListener("click", function () {
+      if (PAYMENT_CONFIG.wiseLink) {
+        window.open(PAYMENT_CONFIG.wiseLink, "_blank", "noopener,noreferrer");
+      } else {
+        jumpToContactWithNote("transferPrefill");
+      }
+    });
+  }
+
+  if (asianpayActionBtn) {
+    if (PAYMENT_CONFIG.alipayWechatLink) {
+      asianpayActionBtn.setAttribute("data-i18n", "asianActionDirect");
+    }
+    asianpayActionBtn.addEventListener("click", function () {
+      if (PAYMENT_CONFIG.alipayWechatLink) {
+        window.open(PAYMENT_CONFIG.alipayWechatLink, "_blank", "noopener,noreferrer");
+      } else {
+        jumpToContactWithNote("asianPrefill");
+      }
     });
   }
 
