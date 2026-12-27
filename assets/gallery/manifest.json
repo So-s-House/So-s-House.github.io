@@ -1,0 +1,548 @@
+{
+  "unit1": [
+    {
+      "path": "unit1/01_living_room.jpg",
+      "room": "Living Area",
+      "room_ko": "거실",
+      "caption_en": "Bright living area with built-in storage and sliding glass doors",
+      "caption_ko": "붙박이장과 미닫이 유리문이 있는 밝은 거실",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/02_kitchen_laundry.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Compact kitchen with sink, cabinets and washing machine",
+      "caption_ko": "싱크대, 수납장, 세탁기가 있는 아담한 주방",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/03_kitchen_sink.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Kitchen counter with sink and cooktop",
+      "caption_ko": "싱크대와 쿡탑이 있는 주방 조리대",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "path": "unit1/04_washing_machine.jpg",
+      "room": "Amenities",
+      "room_ko": "편의시설",
+      "caption_en": "Washing machine in the kitchen area",
+      "caption_ko": "주방 쪽 세탁기",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "path": "unit1/05_bathroom.jpg",
+      "room": "Bathroom",
+      "room_ko": "욕실",
+      "caption_en": "Bathroom with sink, toilet and shower",
+      "caption_ko": "세면대, 변기, 샤워기가 있는 욕실",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/06_bathroom_angle.jpg",
+      "room": "Bathroom",
+      "room_ko": "욕실",
+      "caption_en": "Bathroom seen from the doorway",
+      "caption_ko": "문 쪽에서 본 욕실",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/07_desk.jpg",
+      "room": "Workspace",
+      "room_ko": "작업 공간",
+      "caption_en": "Desk and office chair by the window",
+      "caption_ko": "창가 책상과 사무용 의자",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "path": "unit1/08_bedroom_sofa.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Room with a sofa, desk and sliding doors",
+      "caption_ko": "소파, 책상, 미닫이문이 있는 방",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/09_bedroom_sofa_angle.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Another angle of the room with sofa and shelving",
+      "caption_ko": "소파와 선반이 있는 방을 다른 각도에서",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/10_bedroom_wide.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Wide view of the room with sofa, desk and shelving",
+      "caption_ko": "소파, 책상, 선반이 보이는 방 전경",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/11_bedroom_shelving.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Room with open shelving, desk and sofa",
+      "caption_ko": "오픈 선반, 책상, 소파가 있는 방",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/12_bed.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Single bed with a bedside table and lamp",
+      "caption_ko": "협탁과 조명이 있는 싱글 침대",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "path": "unit1/13_balcony.jpg",
+      "room": "Balcony",
+      "room_ko": "베란다",
+      "caption_en": "Long enclosed balcony with windows",
+      "caption_ko": "창이 길게 이어진 베란다",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/14_balcony_table.jpg",
+      "room": "Balcony",
+      "room_ko": "베란다",
+      "caption_en": "Enclosed balcony with a small table and chairs",
+      "caption_ko": "작은 테이블과 의자가 있는 베란다",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/15_balcony_view.jpg",
+      "room": "Balcony",
+      "room_ko": "베란다",
+      "caption_en": "Corner view from the enclosed balcony",
+      "caption_ko": "베란다 코너에서 본 전망",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/16_neighborhood_view.jpg",
+      "room": "Exterior",
+      "room_ko": "외부 전망",
+      "caption_en": "Neighborhood view from the window",
+      "caption_ko": "창문 너머 동네 전망",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/17_hallway.jpg",
+      "room": "Hallway",
+      "room_ko": "복도",
+      "caption_en": "Hallway leading to the rooms",
+      "caption_ko": "방으로 이어지는 복도",
+      "width": 1069,
+      "height": 1600
+    },
+    {
+      "path": "unit1/18_stairwell.jpg",
+      "room": "Hallway",
+      "room_ko": "계단",
+      "caption_en": "Stairwell with framed pictures",
+      "caption_ko": "액자가 걸린 계단",
+      "width": 1600,
+      "height": 1069
+    },
+    {
+      "path": "unit1/19_stairs.jpg",
+      "room": "Hallway",
+      "room_ko": "계단",
+      "caption_en": "Stairs up to the upper level",
+      "caption_ko": "위층으로 올라가는 계단",
+      "width": 1069,
+      "height": 1600
+    }
+  ],
+  "unit2": [
+    {
+      "path": "unit2/01_living_room.jpg",
+      "room": "Living Area",
+      "room_ko": "거실",
+      "caption_en": "Living area with wooden sliding doors and a low table",
+      "caption_ko": "원목 미닫이문과 낮은 테이블이 있는 거실",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/02_living_desk.jpg",
+      "room": "Living Area",
+      "room_ko": "거실",
+      "caption_en": "Living area with a desk and view toward the balcony",
+      "caption_ko": "책상이 있고 베란다 쪽이 보이는 거실",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/03_living_dining.jpg",
+      "room": "Living Area",
+      "room_ko": "거실",
+      "caption_en": "Living area with a dining table and sliding doors",
+      "caption_ko": "식탁과 미닫이문이 있는 거실",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/04_sofa.jpg",
+      "room": "Living Area",
+      "room_ko": "거실",
+      "caption_en": "Leather sofa by the window",
+      "caption_ko": "창가 가죽 소파",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/05_dining_table.jpg",
+      "room": "Living Area",
+      "room_ko": "거실",
+      "caption_en": "Small round dining table with two chairs",
+      "caption_ko": "의자 두 개가 있는 작은 원형 식탁",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/06_bedroom_loft.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Bedroom with a bed and storage shelving",
+      "caption_ko": "침대와 수납 선반이 있는 침실",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/07_bedroom.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Bedroom with a bed, desk and chair",
+      "caption_ko": "침대, 책상, 의자가 있는 침실",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/08_bedroom_living.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Bedroom with a bed beside the living area",
+      "caption_ko": "거실 옆 침대가 있는 공간",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/09_desk.jpg",
+      "room": "Workspace",
+      "room_ko": "작업 공간",
+      "caption_en": "Desk and office chair",
+      "caption_ko": "책상과 사무용 의자",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/10_kitchen.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Kitchen area with sink and refrigerator",
+      "caption_ko": "싱크대와 냉장고가 있는 주방",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/11_kitchen_appliances.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Kitchen counter with sink and microwave",
+      "caption_ko": "싱크대와 전자레인지가 있는 주방 조리대",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/12_gas_stove.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Two-burner gas stove",
+      "caption_ko": "2구 가스레인지",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/13_balcony_sink.jpg",
+      "room": "Balcony",
+      "room_ko": "베란다",
+      "caption_en": "Enclosed balcony with a utility sink",
+      "caption_ko": "보조 싱크대가 있는 베란다",
+      "width": 1067,
+      "height": 1600
+    },
+    {
+      "path": "unit2/14_hallway.jpg",
+      "room": "Hallway",
+      "room_ko": "복도",
+      "caption_en": "Hallway with wooden-framed doors",
+      "caption_ko": "원목 프레임 문이 있는 복도",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/15_rooftop_access.jpg",
+      "room": "Rooftop",
+      "room_ko": "옥상",
+      "caption_en": "Ladder up to the rooftop hatch",
+      "caption_ko": "옥상 출입구로 올라가는 사다리",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/16_rooftop.jpg",
+      "room": "Rooftop",
+      "room_ko": "옥상",
+      "caption_en": "Rooftop terrace",
+      "caption_ko": "옥상 테라스",
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "path": "unit2/17_rooftop_view.jpg",
+      "room": "Rooftop",
+      "room_ko": "옥상",
+      "caption_en": "City view from the rooftop",
+      "caption_ko": "옥상에서 본 도시 전망",
+      "width": 1600,
+      "height": 1067
+    }
+  ],
+  "unit3": [
+    {
+      "path": "unit3/01_bedroom.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Main room with a bed, desk and chair",
+      "caption_ko": "침대, 책상, 의자가 있는 메인 방",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/02_bedroom_angle.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Main room seen from the doorway",
+      "caption_ko": "문 쪽에서 본 메인 방",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/03_bedroom_wide.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Main room with desk, bed and wall mirror",
+      "caption_ko": "책상, 침대, 벽 거울이 있는 메인 방",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/04_bedroom_fridge.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Main room with a refrigerator and open door",
+      "caption_ko": "냉장고와 열린 문이 보이는 메인 방",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/05_bedroom_desk.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Desk and bed in the main room",
+      "caption_ko": "메인 방의 책상과 침대",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/06_bedroom_desk_angle.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Desk with a chair and mirror in the main room",
+      "caption_ko": "메인 방의 책상, 의자, 거울",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/07_bed.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Bed with a mattress topper",
+      "caption_ko": "토퍼를 깐 침대",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/08_bedroom_wall.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Main room with a door and wall mirror",
+      "caption_ko": "문과 벽 거울이 있는 메인 방",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/09_bedroom_window.jpg",
+      "room": "Bedroom",
+      "room_ko": "침실",
+      "caption_en": "Window with wooden frames in the main room",
+      "caption_ko": "메인 방의 원목 프레임 창문",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/10_workspace.jpg",
+      "room": "Workspace",
+      "room_ko": "작업 공간",
+      "caption_en": "Desk and chair as a workspace",
+      "caption_ko": "작업 공간으로 쓰는 책상과 의자",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/11_entrance_kitchen.jpg",
+      "room": "Kitchen",
+      "room_ko": "현관 및 주방",
+      "caption_en": "Entrance and kitchen area",
+      "caption_ko": "현관과 주방 공간",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/12_kitchen_cabinet.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Kitchen cabinet and entrance door",
+      "caption_ko": "주방 수납장과 현관문",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/13_kitchen.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Kitchen with sink and counter",
+      "caption_ko": "싱크대와 조리대가 있는 주방",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/14_kitchen_stove.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Gas stove and kitchen counter",
+      "caption_ko": "가스레인지와 주방 조리대",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/15_kitchen_balcony_door.jpg",
+      "room": "Kitchen",
+      "room_ko": "주방",
+      "caption_en": "Kitchen door opening to the outside",
+      "caption_ko": "밖으로 이어지는 주방 문",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/16_bathroom_door.jpg",
+      "room": "Bathroom",
+      "room_ko": "욕실",
+      "caption_en": "Doorway to the bathroom from the kitchen",
+      "caption_ko": "주방에서 욕실로 이어지는 문",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/17_bathroom.jpg",
+      "room": "Bathroom",
+      "room_ko": "욕실",
+      "caption_en": "Bathroom with toilet and shower",
+      "caption_ko": "변기와 샤워기가 있는 욕실",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/18_washing_machine.jpg",
+      "room": "Amenities",
+      "room_ko": "편의시설",
+      "caption_en": "Washing machine",
+      "caption_ko": "세탁기",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/19_shoe_rack.jpg",
+      "room": "Entrance",
+      "room_ko": "현관",
+      "caption_en": "Shoe rack at the entrance",
+      "caption_ko": "현관 신발장",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/20_slippers.jpg",
+      "room": "Entrance",
+      "room_ko": "현관",
+      "caption_en": "Slippers provided for guests",
+      "caption_ko": "게스트용 슬리퍼",
+      "width": 1600,
+      "height": 1200
+    },
+    {
+      "path": "unit3/21_building_exterior.jpg",
+      "room": "Exterior",
+      "room_ko": "외부",
+      "caption_en": "Building exterior with the outdoor staircase",
+      "caption_ko": "외부 계단이 있는 건물 외관",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/22_entrance_stairs.jpg",
+      "room": "Exterior",
+      "room_ko": "외부",
+      "caption_en": "Outdoor stairs up to the entrance",
+      "caption_ko": "현관으로 올라가는 외부 계단",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/23_neighborhood_building.jpg",
+      "room": "Exterior",
+      "room_ko": "외부",
+      "caption_en": "Street and building near the house",
+      "caption_ko": "숙소 근처 거리와 건물",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "path": "unit3/24_neighborhood_street.jpg",
+      "room": "Exterior",
+      "room_ko": "외부",
+      "caption_en": "Street crossing in the neighborhood",
+      "caption_ko": "동네 횡단보도",
+      "width": 1200,
+      "height": 1600
+    }
+  ]
+}
