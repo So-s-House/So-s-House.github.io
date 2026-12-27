@@ -624,7 +624,7 @@ h2 {
 .lightbox {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 1300;
   display: grid;
   place-items: center;
 }
@@ -764,7 +764,7 @@ h2 {
 .unit-gallery {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 1200;
   background: #ffffff;
   overflow: auto;
 }
@@ -776,11 +776,16 @@ h2 {
 }
 
 .unit-gallery-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 8px;
+  padding: 8px 0 12px;
+  background: #ffffff;
 }
 
 .unit-gallery-head h2 {
@@ -863,6 +868,17 @@ body.gallery-open {
 
 body.lightbox-open {
   overflow: hidden;
+}
+
+.click-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background: transparent;
+}
+
+.click-shield[hidden] {
+  display: none;
 }
 
 .contact,
@@ -1156,8 +1172,9 @@ body.lightbox-open {
   }
 
   .unit-gallery-head {
-    flex-direction: column;
-    gap: 8px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .unit-more-row {

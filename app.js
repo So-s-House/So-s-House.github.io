@@ -515,6 +515,7 @@
     lightboxItems = [];
     lightboxShowDetails = false;
     if (lightboxMeta) lightboxMeta.hidden = true;
+    showClickShield();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -532,7 +533,11 @@
 
   if (lightbox) {
     lightbox.querySelectorAll("[data-lightbox-close]").forEach(function (btn) {
-      btn.addEventListener("click", closeLightbox);
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeLightbox();
+      });
     });
     const prev = lightbox.querySelector("[data-lightbox-prev]");
     const next = lightbox.querySelector("[data-lightbox-next]");
@@ -572,10 +577,29 @@
     );
   }
 
+  function showClickShield() {
+    let shield = document.getElementById("click-shield");
+    if (!shield) {
+      shield = document.createElement("div");
+      shield.id = "click-shield";
+      shield.className = "click-shield";
+      shield.hidden = true;
+      document.body.appendChild(shield);
+    }
+    shield.hidden = false;
+    window.clearTimeout(Number(shield.dataset.timer || 0));
+    shield.dataset.timer = String(
+      window.setTimeout(function () {
+        shield.hidden = true;
+      }, 80)
+    );
+  }
+
   window.SoHouseUI = {
     getLang: function () {
       return state.lang;
     },
+    showClickShield: showClickShield,
     t: t,
     openLightbox: openLightbox,
     closeLightbox: closeLightbox,

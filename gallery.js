@@ -205,6 +205,7 @@
     galleryOpen = false;
     galleryEl.hidden = true;
     document.body.classList.remove("gallery-open");
+    if (host && host.showClickShield) host.showClickShield();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -216,7 +217,11 @@
 
   if (galleryEl) {
     galleryEl.querySelectorAll("[data-gallery-close]").forEach(function (btn) {
-      btn.addEventListener("click", closeGallery);
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeGallery();
+      });
     });
   }
 
