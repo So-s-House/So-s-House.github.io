@@ -23,6 +23,12 @@
       viewerLoading: "공간을 불러오는 중",
       viewerMore: "3D 뷰어 크게 보기 ↗",
       galleryLabel: "사진",
+      unitPhotosEyebrow: "공간마다, 방마다",
+      unitPhotosTitle: "모든 방을 살펴보세요",
+      unitPhotosLead: "호점을 열면 거실, 침실, 주방 등 집 안을 이어서 볼 수 있습니다.",
+      viewMorePhotos: "이미지 더보기",
+      galleryAll: "전체",
+      galleryRooms: "공간",
       capUnit11: "삼각지 햇살 드는 아늑한 방",
       capUnit21: "효창공원 햇살 거실",
       capUnit31: "효창공원 아늑한 방",
@@ -119,6 +125,12 @@
       viewerLoading: "Opening the space",
       viewerMore: "Open the 3D viewer ↗",
       galleryLabel: "Photos",
+      unitPhotosEyebrow: "Rooms, one space at a time",
+      unitPhotosTitle: "See every room",
+      unitPhotosLead: "Open a unit to browse living areas, bedrooms, kitchens, and the rest of the house.",
+      viewMorePhotos: "View More Photos",
+      galleryAll: "All",
+      galleryRooms: "Rooms",
       capUnit11: "Cozy sunlit room in Samgakji",
       capUnit21: "Sunlit living room in Hyochang",
       capUnit31: "Cozy room in Hyochang",
@@ -265,6 +277,7 @@
     updateGalleryLabels();
     if (viewerCanvas) viewerCanvas.setAttribute("aria-label", t(state.space));
     if (lightboxOpen) renderLightbox();
+    document.dispatchEvent(new CustomEvent("sohouse:lang", { detail: { lang: state.lang } }));
   }
 
   function updateUnitNote() {
@@ -406,13 +419,31 @@
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightbox-image");
   const lightboxDialog = lightbox ? lightbox.querySelector(".lightbox-dialog") : null;
+  const lightboxMeta = document.getElementById("lightbox-meta");
+  const lightboxRoom = document.getElementById("lightbox-room");
+  const lightboxCount = document.getElementById("lightbox-count");
+  const lightboxCaption = document.getElementById("lightbox-caption");
   let lightboxIndex = 0;
   let lightboxOpen = false;
   let lastFocus = null;
+  let lightboxItems = [];
+  let lightboxShowDetails = false;
+  let lightboxTouchX = null;
 
   function photoLabel(index) {
     const photo = PHOTOS[index];
     return t(photo.unit) + " · " + t(photo.cap);
+  }
+
+  function albumLightboxItems() {
+    return PHOTOS.map(function (photo, index) {
+      return {
+        src: photo.src,
+        alt: photoLabel(index),
+        room: t(photo.unit),
+        caption: t(photo.cap),
+      };
+    });
   }
 
   function updateGalleryLabels() {
@@ -448,15 +479,25 @@
   }
 
   function renderLightbox() {
-    const photo = PHOTOS[lightboxIndex];
+    const photo = lightboxItems[lightboxIndex];
     if (!photo || !lightboxImage) return;
     lightboxImage.src = photo.src;
-    lightboxImage.alt = photoLabel(lightboxIndex);
-    if (lightboxDialog) lightboxDialog.setAttribute("aria-label", photoLabel(lightboxIndex));
+    lightboxImage.alt = photo.alt || photo.caption || "";
+    if (lightboxDialog) lightboxDialog.setAttribute("aria-label", photo.alt || photo.caption || t("galleryLabel"));
+    if (lightboxMeta) {
+      lightboxMeta.hidden = !lightboxShowDetails;
+      if (lightboxShowDetails) {
+        if (lightboxRoom) lightboxRoom.textContent = photo.room || "";
+        if (lightboxCount) lightboxCount.textContent = lightboxIndex + 1 + " / " + lightboxItems.length;
+        if (lightboxCaption) lightboxCaption.textContent = photo.caption || "";
+      }
+    }
   }
 
-  function openLightbox(index) {
-    lightboxIndex = (index + PHOTOS.length) % PHOTOS.length;
+  function openLightbox(index, items, showDetails) {
+    lightboxItems = items && items.length ? items : albumLightboxItems();
+    lightboxShowDetails = Boolean(showDetails);
+    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
     lightboxOpen = true;
     lastFocus = document.activeElement;
     renderLightbox();
@@ -471,24 +512,32 @@
     lightboxOpen = false;
     lightbox.hidden = true;
     document.body.classList.remove("lightbox-open");
+    lightboxItems = [];
+    lightboxShowDetails = false;
+    if (lightboxMeta) lightboxMeta.hidden = true;
+    showClickShield();
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   function stepLightbox(delta) {
-    if (!lightboxOpen) return;
-    lightboxIndex = (lightboxIndex + delta + PHOTOS.length) % PHOTOS.length;
+    if (!lightboxOpen || !lightboxItems.length) return;
+    lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
     renderLightbox();
   }
 
   document.querySelectorAll(".polaroid").forEach(function (card) {
     card.addEventListener("click", function () {
-      openLightbox(Number(card.getAttribute("data-photo")));
+      openLightbox(Number(card.getAttribute("data-photo")), albumLightboxItems(), false);
     });
   });
 
   if (lightbox) {
     lightbox.querySelectorAll("[data-lightbox-close]").forEach(function (btn) {
-      btn.addEventListener("click", closeLightbox);
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeLightbox();
+      });
     });
     const prev = lightbox.querySelector("[data-lightbox-prev]");
     const next = lightbox.querySelector("[data-lightbox-next]");
@@ -498,10 +547,72 @@
 
   document.addEventListener("keydown", function (event) {
     if (!lightboxOpen) return;
+    if (event.key === "Escape" || event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.stopImmediatePropagation();
+    }
     if (event.key === "Escape") closeLightbox();
     if (event.key === "ArrowLeft") stepLightbox(-1);
     if (event.key === "ArrowRight") stepLightbox(1);
   });
+
+  if (lightbox) {
+    lightbox.addEventListener(
+      "touchstart",
+      function (event) {
+        if (!event.changedTouches || !event.changedTouches.length) return;
+        lightboxTouchX = event.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    lightbox.addEventListener(
+      "touchend",
+      function (event) {
+        if (lightboxTouchX == null || !event.changedTouches || !event.changedTouches.length) return;
+        const dx = event.changedTouches[0].clientX - lightboxTouchX;
+        lightboxTouchX = null;
+        if (Math.abs(dx) < 40) return;
+        stepLightbox(dx < 0 ? 1 : -1);
+      },
+      { passive: true }
+    );
+  }
+
+  function showClickShield() {
+    let shield = document.getElementById("click-shield");
+    if (!shield) {
+      shield = document.createElement("div");
+      shield.id = "click-shield";
+      shield.className = "click-shield";
+      shield.hidden = true;
+      document.body.appendChild(shield);
+    }
+    shield.hidden = false;
+    window.clearTimeout(Number(shield.dataset.timer || 0));
+    shield.dataset.timer = String(
+      window.setTimeout(function () {
+        shield.hidden = true;
+      }, 80)
+    );
+  }
+
+  window.SoHouseUI = {
+    getLang: function () {
+      return state.lang;
+    },
+    showClickShield: showClickShield,
+    t: t,
+    openLightbox: openLightbox,
+    closeLightbox: closeLightbox,
+    isLightboxOpen: function () {
+      return lightboxOpen;
+    },
+    refreshLightbox: function (items) {
+      if (!lightboxOpen) return;
+      if (items && items.length) lightboxItems = items;
+      if (lightboxIndex >= lightboxItems.length) lightboxIndex = 0;
+      renderLightbox();
+    },
+  };
 
   const contactForm = document.getElementById("contact-form");
   const contactStatus = document.getElementById("contact-status");
