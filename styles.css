@@ -950,10 +950,32 @@ body.lightbox-open {
   text-align: center;
 }
 
+#contact {
+  scroll-margin-top: 88px;
+}
+
 .contact-lead {
   margin: 0 auto 40px;
   color: var(--ink-soft);
   max-width: 30em;
+}
+
+.contact-chat-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  transition: opacity 0.2s ease;
+}
+
+.contact-chat-cta:hover,
+.contact-chat-cta:focus-visible {
+  opacity: 0.82;
 }
 
 .contact-form {
@@ -1318,8 +1340,12 @@ body.lightbox-open {
     margin-top: 4px;
   }
 
-  .hero-chat-cta {
+  .hero-chat-cta,
+  .contact-chat-cta {
     width: min(100%, 320px);
+  }
+
+  .hero-chat-cta {
     margin-top: 22px;
   }
 

@@ -48,8 +48,9 @@
       lightboxNext: "다음",
       navContact: "문의하기",
       contactEyebrow: "문의하기",
-      contactTitle: "편하게 물어보세요",
-      contactLead: "방, 입주 일정, 서울에서의 첫날에 대해 궁금한 점이 있다면 언제든 남겨주세요.",
+      contactTitle: "라이브 채팅으로 물어보세요",
+      contactLead: "방, 입주 일정, 서울에서의 첫날이 궁금하다면 라이브 채팅으로 바로 이야기해 주세요.",
+      contactChatCta: "라이브 채팅 열기",
       contactUnit: "관심 있는 공간",
       contactUnitAny: "아직 미정",
       contactName: "이름",
@@ -156,8 +157,9 @@
       lightboxNext: "Next",
       navContact: "Contact",
       contactEyebrow: "Contact",
-      contactTitle: "Say hello",
-      contactLead: "Questions about a room, dates, or settling into Seoul — write to us anytime.",
+      contactTitle: "Chat with us",
+      contactLead: "Questions about a room, dates, or settling into Seoul — start a live chat anytime.",
+      contactChatCta: "Open Live Chat",
       contactUnit: "Space of interest",
       contactUnitAny: "Not sure yet",
       contactName: "Name",
@@ -793,6 +795,13 @@
     if (msgField) {
       setTimeout(function () {
         msgField.focus();
+      }, 350);
+      return;
+    }
+    const chatCta = document.querySelector("#contact [data-open-channeltalk]");
+    if (chatCta) {
+      setTimeout(function () {
+        chatCta.click();
       }, 350);
     }
   }
