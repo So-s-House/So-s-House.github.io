@@ -129,6 +129,25 @@ button {
   color: var(--line);
 }
 
+.avail-strip {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+  padding: 10px 24px;
+}
+
+.avail-strip p {
+  max-width: 1080px;
+  margin: 0 auto;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .hero,
 .spirit,
 .places,
@@ -147,7 +166,7 @@ button {
 }
 
 .hero {
-  padding: 72px 0 140px;
+  padding: 48px 0 96px;
   text-align: center;
 }
 
@@ -158,8 +177,8 @@ button {
 }
 
 .hero-logo {
-  width: min(280px, 62vw);
-  margin: 24px auto 20px;
+  width: min(240px, 56vw);
+  margin: 12px auto 16px;
 }
 
 .boil {
@@ -200,6 +219,31 @@ button {
   color: var(--ink-soft);
   font-size: 16px;
   line-height: 1.9;
+}
+
+.hero-chat-cta,
+.unit-chat-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease;
+}
+
+.hero-chat-cta {
+  margin-top: 28px;
+  padding: 12px 22px;
+  font-size: 13px;
+}
+
+.hero-chat-cta:hover,
+.hero-chat-cta:focus-visible,
+.unit-chat-cta:hover,
+.unit-chat-cta:focus-visible {
+  opacity: 0.82;
 }
 
 .gallery {
@@ -757,6 +801,24 @@ h2 {
   line-height: 1.6;
 }
 
+.unit-photo-copy .unit-avail {
+  margin: -6px 0 16px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.unit-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.unit-chat-cta {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
 .unit-gallery[hidden] {
   display: none;
 }
@@ -1122,6 +1184,16 @@ body.lightbox-open {
     gap: 16px;
   }
 
+  .avail-strip {
+    padding: 10px 18px;
+  }
+
+  .avail-strip p {
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
   .hero,
   .spirit,
   .places,
@@ -1238,12 +1310,27 @@ body.lightbox-open {
   }
 
   .hero {
-    padding: 36px 0 96px;
+    padding: 28px 0 72px;
   }
 
   .hero-logo {
-    width: min(220px, 68vw);
-    margin-top: 8px;
+    width: min(188px, 58vw);
+    margin-top: 4px;
+  }
+
+  .hero-chat-cta {
+    width: min(100%, 320px);
+    margin-top: 22px;
+  }
+
+  .unit-photo-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .unit-chat-cta,
+  .unit-photo-more {
+    width: 100%;
   }
 
   .spirit {

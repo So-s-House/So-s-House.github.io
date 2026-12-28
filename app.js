@@ -2,6 +2,9 @@
   const STRINGS = {
     ko: {
       skip: "본문으로",
+      availStrip:
+        "두 호점 모두 1월 6일 입주 가능 · 2호점 복층 (효창공원, 1–2인, 보증금 ₩33만, 월 ₩115만) · 1호점 1인 (삼각지, 6개월 이상 월 ₩80만부터, 보증금 ₩30만) · 공과금 포함 · ARC 지원",
+      heroChatCta: "1월 6일 일정, 라이브 채팅으로 확인 (EN)",
       heroSub: "낯선 서울에서의 첫날, 어떤 일이 생겨도 괜찮아. 우리 같이 해보자.",
       spiritEyebrow: "우리가 시작된 마음",
       spiritTitle: "서울에 처음 닿는 날의 자리",
@@ -26,6 +29,9 @@
       unitPhotosEyebrow: "공간마다, 방마다",
       unitPhotosTitle: "모든 방을 살펴보세요",
       unitPhotosLead: "호점을 열면 거실, 침실, 주방 등 집 안을 이어서 볼 수 있습니다.",
+      unit1Avail: "1월 6일 입주 가능 · 1인 · 삼각지 · 6개월 이상 월 ₩80만부터 · 보증금 ₩30만",
+      unit2Avail: "1월 6일 입주 가능 · 복층 · 효창공원 · 1–2인 · 월 ₩115만 · 보증금 ₩33만",
+      unitChatCta: "라이브 채팅으로 문의",
       viewMorePhotos: "이미지 더보기",
       galleryAll: "전체",
       galleryRooms: "공간",
@@ -104,6 +110,9 @@
     },
     en: {
       skip: "Skip to content",
+      availStrip:
+        "Both Units Open Jan 6 · Unit 2 Duplex (Hyochang Park, 1–2 guests, ₩330K deposit, ₩1.15M/mo) · Unit 1 Solo (Samgakji, 6+ mo from ₩800K, ₩300K deposit) · Utilities Incl. · ARC Support",
+      heroChatCta: "Check Jan 6 Dates in Live Chat (EN)",
       heroSub: "Your first days in Seoul — whatever happens, we'll figure it out together.",
       spiritEyebrow: "The feeling we started from",
       spiritTitle: "A place for the day you first arrive",
@@ -128,6 +137,9 @@
       unitPhotosEyebrow: "Rooms, one space at a time",
       unitPhotosTitle: "See every room",
       unitPhotosLead: "Open a unit to browse living areas, bedrooms, kitchens, and the rest of the house.",
+      unit1Avail: "Available Jan 6 · Solo · Samgakji · 6+ mo from ₩800K · ₩300K deposit",
+      unit2Avail: "Available Jan 6 · Duplex · Hyochang Park · 1–2 guests · ₩1.15M/mo · ₩330K deposit",
+      unitChatCta: "Ask in Live Chat",
       viewMorePhotos: "View More Photos",
       galleryAll: "All",
       galleryRooms: "Rooms",
