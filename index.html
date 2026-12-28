@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261227-6" />
+    <link rel="stylesheet" href="styles.css?v=20261228-1" />
     <script type="importmap">
       {
         "imports": {
@@ -94,6 +94,10 @@
       </div>
     </header>
 
+    <div class="avail-strip" role="note">
+      <p data-i18n="availStrip">Both Units Open Jan 6 · Unit 2 Duplex (Hyochang Park, 1–2 guests, ₩330K deposit, ₩1.15M/mo) · Unit 1 Solo (Samgakji, 6+ mo from ₩800K, ₩300K deposit) · Utilities Incl. · ARC Support</p>
+    </div>
+
     <main>
       <section id="welcome" class="hero">
         <div class="hero-logo-wrap">
@@ -109,6 +113,9 @@
         <p class="hero-sub" data-i18n="heroSub">
           Your first days in Seoul — whatever happens, we'll figure it out together.
         </p>
+        <button type="button" class="hero-chat-cta" data-open-channeltalk data-i18n="heroChatCta">
+          Check Jan 6 Dates in Live Chat (EN)
+        </button>
       </section>
 
       <section id="spirit" class="spirit">
@@ -390,9 +397,15 @@
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit1">Unit 1</h3>
                 <p data-i18n="noteUnit1">Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station</p>
-                <button type="button" class="unit-photo-more" data-open-gallery="unit1">
-                  <span data-more-label="unit1">View More Photos (19)</span>
-                </button>
+                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6 · Solo · Samgakji · 6+ mo from ₩800K · ₩300K deposit</p>
+                <div class="unit-photo-actions">
+                  <button type="button" class="unit-photo-more" data-open-gallery="unit1">
+                    <span data-more-label="unit1">View More Photos (19)</span>
+                  </button>
+                  <button type="button" class="unit-chat-cta" data-open-channeltalk="unit1" data-i18n="unitChatCta">
+                    Ask in Live Chat
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -410,9 +423,15 @@
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit2">Unit 2</h3>
                 <p data-i18n="noteUnit2">Hyochang Park · Yongsan-gu · 5-minute walk from Hyochang Park Station</p>
-                <button type="button" class="unit-photo-more" data-open-gallery="unit2">
-                  <span data-more-label="unit2">View More Photos (17)</span>
-                </button>
+                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6 · Duplex · Hyochang Park · 1–2 guests · ₩1.15M/mo · ₩330K deposit</p>
+                <div class="unit-photo-actions">
+                  <button type="button" class="unit-photo-more" data-open-gallery="unit2">
+                    <span data-more-label="unit2">View More Photos (17)</span>
+                  </button>
+                  <button type="button" class="unit-chat-cta" data-open-channeltalk="unit2" data-i18n="unitChatCta">
+                    Ask in Live Chat
+                  </button>
+                </div>
               </div>
             </article>
 
@@ -757,7 +776,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261227-6"></script>
+    <script src="app.js?v=20261228-1"></script>
     <script src="gallery.js?v=20261227-6"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
     <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js
