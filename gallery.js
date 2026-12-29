@@ -15,6 +15,8 @@
   const noteEl = document.getElementById("unit-gallery-note");
   const filtersEl = document.getElementById("unit-gallery-filters");
   const gridEl = document.getElementById("unit-gallery-grid");
+  const chatEl = document.getElementById("unit-gallery-chat");
+  const chatBtn = document.getElementById("unit-gallery-chat-btn");
   const closeBtn = galleryEl ? galleryEl.querySelector("[data-gallery-close]") : null;
 
   let manifest = { unit1: [], unit2: [], unit3: [] };
@@ -182,6 +184,8 @@
     renderFilters();
     renderGrid();
     updateMoreLabels();
+    if (chatEl) chatEl.hidden = activeUnit === "unit3";
+    if (chatBtn) chatBtn.setAttribute("data-open-channeltalk", activeUnit);
   }
 
   function openGallery(unit) {

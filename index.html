@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261229-1" />
+    <link rel="stylesheet" href="styles.css?v=20261229-2" />
     <script type="importmap">
       {
         "imports": {
@@ -122,20 +122,12 @@
           <article class="hero-unit">
             <p class="hero-unit-label" data-i18n="unit1">Unit 1</p>
             <p class="hero-unit-meta" data-i18n="unit1Hero">1 person · 3 min walk to Samgakji Stn, Lines 4 &amp; 6</p>
-            <p class="hero-unit-price" data-i18n="unit1Price">₩300,000/week or ₩1,200,000/month · ₩800,000/month for 6+ months · Utilities included</p>
-            <button type="button" class="ct-chat-cta unit-chat-cta" data-open-channeltalk="unit1">
-              <span class="ct-chat-icon" aria-hidden="true"></span>
-              <span data-i18n="unit1ChatCta">Chat about Unit 1</span>
-            </button>
+            <p class="hero-unit-price" data-i18n="unit1Price">Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
           </article>
           <article class="hero-unit">
             <p class="hero-unit-label" data-i18n="unit2">Unit 2</p>
             <p class="hero-unit-meta" data-i18n="unit2Hero">Up to 2 people · Rooftop duplex · 5 min walk to Hyochang Park Stn</p>
-            <p class="hero-unit-price" data-i18n="unit2Price">₩300,000/week or ₩1,150,000/month · ₩1,100,000/month for 6+ months · Utilities included</p>
-            <button type="button" class="ct-chat-cta unit-chat-cta" data-open-channeltalk="unit2">
-              <span class="ct-chat-icon" aria-hidden="true"></span>
-              <span data-i18n="unit2ChatCta">Chat about Unit 2</span>
-            </button>
+            <p class="hero-unit-price" data-i18n="unit2Price">Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
           </article>
         </div>
         <p class="hero-welcome-note" data-i18n="heroWelcomeNote">International students welcome · ARC registration support</p>
@@ -421,7 +413,7 @@
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit1">Unit 1</h3>
                 <p data-i18n="noteUnit1">Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station, Lines 4 &amp; 6</p>
-                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6, 2027 · 1 person · ₩300,000/week or ₩1,200,000/month · ₩800,000/month for 6+ months · Utilities included</p>
+                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6, 2027 · 1 person · Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
                 <div class="unit-photo-actions">
                   <button type="button" class="unit-photo-more" data-open-gallery="unit1">
                     <span data-more-label="unit1">View More Photos (19)</span>
@@ -448,7 +440,7 @@
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit2">Unit 2</h3>
                 <p data-i18n="noteUnit2">Hyochang Park · Yongsan-gu · 5-minute walk from Hyochang Park Station</p>
-                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6, 2027 · Up to 2 people · Rooftop duplex · ₩300,000/week or ₩1,150,000/month · ₩1,100,000/month for 6+ months · Utilities included</p>
+                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6, 2027 · Up to 2 people · Rooftop duplex · Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
                 <div class="unit-photo-actions">
                   <button type="button" class="unit-photo-more" data-open-gallery="unit2">
                     <span data-more-label="unit2">View More Photos (17)</span>
@@ -689,6 +681,13 @@
         </header>
         <div id="unit-gallery-filters" class="pills unit-gallery-filters" role="tablist" aria-label="Rooms"></div>
         <div id="unit-gallery-grid" class="unit-gallery-grid"></div>
+        <div class="unit-gallery-chat" id="unit-gallery-chat" hidden>
+          <p class="unit-gallery-chat-lead" data-i18n="galleryChatLead">Rates &amp; long-stay options — ask us in live chat</p>
+          <button type="button" class="ct-chat-cta unit-chat-cta" id="unit-gallery-chat-btn" data-open-channeltalk>
+            <span class="ct-chat-icon" aria-hidden="true"></span>
+            <span data-i18n="unitChatCta">Chat with us</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -732,8 +731,8 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261229-1"></script>
-    <script src="gallery.js?v=20261227-6"></script>
+    <script src="app.js?v=20261229-2"></script>
+    <script src="gallery.js?v=20261229-2"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
     <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js
          (or revert that commit) after the 2027-01-10 trial ends. -->
