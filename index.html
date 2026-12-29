@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261229-2" />
+    <link rel="stylesheet" href="styles.css?v=20261229-3" />
     <script type="importmap">
       {
         "imports": {
@@ -491,181 +491,14 @@
 
       <section id="payment" class="payment">
         <p class="eyebrow" data-i18n="paymentEyebrow">Payment</p>
-        <h2 data-i18n="paymentTitle">International payments</h2>
+        <h2 data-i18n="paymentTitle">PayPal · Wise · Revolut · Bank Transfer</h2>
         <p class="contact-lead" data-i18n="paymentLead">
-          Choose the payment method most comfortable for you — PayPal, overseas transfer, or Alipay / WeChat Pay.
+          Accepted methods: PayPal, Wise, Revolut, and Korean bank transfer. Guests can send KRW from Wise, Revolut, or any international bank app. Payment details are shared privately in live chat once the booking is confirmed.
         </p>
-
-        <div class="pills payment-tabs" role="tablist" aria-label="Payment methods" data-i18n-aria="paymentMethodsLabel">
-          <button
-            type="button"
-            class="pill is-active"
-            data-pay-method="paypal"
-            role="tab"
-            aria-selected="true"
-            aria-controls="pay-panel-paypal"
-            data-i18n="payTabPaypal"
-          >
-            PayPal · Cards
-          </button>
-          <button
-            type="button"
-            class="pill"
-            data-pay-method="transfer"
-            role="tab"
-            aria-selected="false"
-            aria-controls="pay-panel-transfer"
-            data-i18n="payTabTransfer"
-          >
-            Wise · Bank Transfer
-          </button>
-          <button
-            type="button"
-            class="pill"
-            data-pay-method="asianpay"
-            role="tab"
-            aria-selected="false"
-            aria-controls="pay-panel-asianpay"
-            data-i18n="payTabAsian"
-          >
-            Alipay · WeChat Pay
-          </button>
-        </div>
-
-        <div id="pay-panel-paypal" class="pay-panel" role="tabpanel">
-          <form
-            id="paypal-form"
-            class="contact-form"
-            action="https://www.paypal.com/cgi-bin/webscr"
-            method="post"
-            target="_blank"
-          >
-            <input type="hidden" name="cmd" value="_xclick" />
-            <input type="hidden" name="business" value="thquddnr123@gmail.com" />
-            <input type="hidden" name="item_name" id="paypal-item-name" value="So's House Payment" />
-            <input type="hidden" name="no_shipping" value="1" />
-            <input type="hidden" name="charset" value="utf-8" />
-            <input type="hidden" name="return" value="https://so-s-house.github.io/#payment" />
-            <input type="hidden" name="cancel_return" value="https://so-s-house.github.io/#payment" />
-
-            <div class="field">
-              <span class="field-label" data-i18n="paymentUnit">Space / Purpose</span>
-              <div class="pills contact-units" role="group" aria-label="Space or purpose" data-i18n-aria="paymentUnit">
-                <button type="button" class="pill is-active" data-pay-unit="deposit" aria-pressed="true" data-i18n="paymentDeposit">
-                  Deposit / Stay
-                </button>
-                <button type="button" class="pill" data-pay-unit="unit1" aria-pressed="false" data-i18n="unit1">
-                  Unit 1
-                </button>
-                <button type="button" class="pill" data-pay-unit="unit2" aria-pressed="false" data-i18n="unit2">
-                  Unit 2
-                </button>
-                <button type="button" class="pill" data-pay-unit="unit3" aria-pressed="false" data-i18n="unit3">
-                  Unit 3
-                </button>
-              </div>
-            </div>
-
-            <div class="field-row payment-amount-row">
-              <label class="field">
-                <span class="field-label" data-i18n="paymentCurrency">Currency</span>
-                <select name="currency_code" id="paypal-currency">
-                  <option value="USD" selected>USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="GBP">GBP (£)</option>
-                  <option value="JPY">JPY (¥)</option>
-                  <option value="AUD">AUD (A$)</option>
-                  <option value="CAD">CAD (C$)</option>
-                </select>
-              </label>
-              <label class="field">
-                <span class="field-label" data-i18n="paymentAmount">Amount</span>
-                <input
-                  type="number"
-                  name="amount"
-                  id="paypal-amount"
-                  min="1"
-                  step="any"
-                  inputmode="decimal"
-                  required
-                  placeholder="e.g. 100"
-                  data-i18n-placeholder="paymentAmountPh"
-                />
-              </label>
-            </div>
-
-            <label class="field">
-              <span class="field-label" data-i18n="paymentMemo">Guest name / Note (optional)</span>
-              <input
-                type="text"
-                id="paypal-memo"
-                maxlength="80"
-                placeholder="e.g. Alex — March deposit"
-                data-i18n-placeholder="paymentMemoPh"
-              />
-            </label>
-
-            <div class="contact-actions">
-              <button type="submit" class="contact-submit" data-i18n="paymentSubmit">
-                Pay with PayPal ↗
-              </button>
-              <div class="contact-direct">
-                <span>thquddnr123@gmail.com</span>
-                <button type="button" id="copy-paypal" class="contact-copy" data-i18n="paymentCopy">
-                  Copy PayPal
-                </button>
-              </div>
-            </div>
-
-            <p class="payment-note" data-i18n="paymentNote">
-              International payments only (PayPal · Visa / Mastercard / Amex). Please confirm your dates with us before paying.
-            </p>
-          </form>
-        </div>
-
-        <div id="pay-panel-transfer" class="pay-panel" role="tabpanel" hidden>
-          <div class="pay-card">
-            <p class="pay-card-title" data-i18n="transferTitle">Wise · Revolut · Overseas &amp; Korean Bank Transfer</p>
-            <p class="pay-card-desc" data-i18n="transferDesc">
-              Recommended for deposits and monthly stays with lower transfer fees. We share our Korean bank / Wise transfer details as soon as your dates are confirmed.
-            </p>
-            <ul class="pay-list">
-              <li data-i18n="transferBullet1">Wise &amp; Revolut — send directly to our KRW bank account from your app</li>
-              <li data-i18n="transferBullet2">Overseas SWIFT &amp; domestic Korean bank transfer supported</li>
-              <li data-i18n="transferBullet3">No card surcharge for deposits and long-term rent</li>
-            </ul>
-            <div class="contact-actions">
-              <button type="button" id="transfer-action" class="contact-submit" data-i18n="transferAction">
-                Request transfer details
-              </button>
-              <div class="contact-direct">
-                <span>soshouse.kr@gmail.com</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="pay-panel-asianpay" class="pay-panel" role="tabpanel" hidden>
-          <div class="pay-card">
-            <p class="pay-card-title" data-i18n="asianTitle">Alipay+ · WeChat Pay</p>
-            <p class="pay-card-desc" data-i18n="asianDesc">
-              Convenient mobile checkout for guests from China, Hong Kong, and Southeast Asia. Tell us your stay details and we will send a dedicated Alipay or WeChat Pay checkout link.
-            </p>
-            <ul class="pay-list">
-              <li data-i18n="asianBullet1">Alipay &amp; Alipay+ partner wallets supported</li>
-              <li data-i18n="asianBullet2">WeChat Pay mobile checkout link or QR code</li>
-              <li data-i18n="asianBullet3">Exact stay amount confirmed in advance before payment</li>
-            </ul>
-            <div class="contact-actions">
-              <button type="button" id="asianpay-action" class="contact-submit" data-i18n="asianAction">
-                Request Alipay / WeChat Pay link
-              </button>
-              <div class="contact-direct">
-                <span>soshouse.kr@gmail.com</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <button type="button" class="ct-chat-cta contact-chat-cta" data-open-channeltalk>
+          <span class="ct-chat-icon" aria-hidden="true"></span>
+          <span data-i18n="paymentChatCta">Ask about payment in live chat</span>
+        </button>
       </section>
     </main>
 
@@ -731,7 +564,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261229-2"></script>
+    <script src="app.js?v=20261229-3"></script>
     <script src="gallery.js?v=20261229-2"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
     <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js
