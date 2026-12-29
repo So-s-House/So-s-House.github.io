@@ -80,7 +80,9 @@
       contactSubject: "[So's House 문의]",
       navPayment: "결제",
       paymentEyebrow: "결제",
-      paymentTitle: "PayPal · Wise · Revolut · Bank Transfer",
+      paymentTitle: "이용 가능한 결제 수단",
+      paymentMethodsLabel: "결제 수단",
+      paymentBankLabel: "계좌송금",
       paymentLead:
         "결제 수단: PayPal, Wise, Revolut, 한국 계좌송금. Wise, Revolut 또는 해외 은행 앱에서 원화로 보낼 수 있습니다. 결제 정보는 예약이 확정되면 라이브 채팅으로만 안내합니다.",
       paymentChatCta: "결제 방법, 라이브 채팅으로 문의",
@@ -169,7 +171,9 @@
       contactSubject: "[So's House Inquiry]",
       navPayment: "Payment",
       paymentEyebrow: "Payment",
-      paymentTitle: "PayPal · Wise · Revolut · Bank Transfer",
+      paymentTitle: "Accepted payment methods",
+      paymentMethodsLabel: "Payment methods",
+      paymentBankLabel: "Bank transfer",
       paymentLead:
         "Accepted methods: PayPal, Wise, Revolut, and Korean bank transfer. Guests can send KRW from Wise, Revolut, or any international bank app. Payment details are shared privately in live chat once the booking is confirmed.",
       paymentChatCta: "Ask about payment in live chat",

@@ -1085,6 +1085,50 @@ body.lightbox-open {
   max-width: 30em;
 }
 
+.pay-logos {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+  margin: 0 auto 28px;
+  padding: 0;
+  max-width: 760px;
+}
+
+.pay-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 96px;
+  min-width: 148px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.pay-logo img {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 148px;
+  object-fit: contain;
+}
+
+.pay-logo-wise img {
+  height: 64px;
+  max-width: 168px;
+}
+
+.pay-logo-bank span {
+  color: var(--ink);
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
 .contact-chat-cta {
   min-height: 52px;
   padding: 14px 28px;
@@ -1345,6 +1389,22 @@ body.lightbox-open {
   .contact,
   .payment {
     padding: 56px 0 96px;
+  }
+
+  .pay-logo {
+    min-height: 80px;
+    min-width: calc(50% - 6px);
+    padding: 14px 12px;
+  }
+
+  .pay-logo img {
+    height: 24px;
+    max-width: 124px;
+  }
+
+  .pay-logo-wise img {
+    height: 52px;
+    max-width: 140px;
   }
 
   .field-row,
