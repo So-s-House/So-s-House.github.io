@@ -30,6 +30,15 @@ const CHANNEL_TALK_ENABLED = true;
       if (!trigger) return;
       event.preventDefault();
       if (!enabled) return;
+      var gallery = document.getElementById("unit-gallery");
+      if (gallery && !gallery.hidden) {
+        var closeBtn = gallery.querySelector("[data-gallery-close]");
+        if (closeBtn) closeBtn.click();
+      }
+      var lightbox = document.getElementById("lightbox");
+      if (lightbox && !lightbox.hidden && window.SoHouseUI && window.SoHouseUI.closeLightbox) {
+        window.SoHouseUI.closeLightbox();
+      }
       try {
         if (typeof window.ChannelIO === "function") {
           window.ChannelIO("showMessenger");
