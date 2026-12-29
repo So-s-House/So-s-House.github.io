@@ -276,6 +276,14 @@ button {
   margin-bottom: 14px;
 }
 
+.unit-deposit {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
 .hero-welcome-note {
   margin: 16px auto 0;
   color: var(--ink-soft);
@@ -897,10 +905,14 @@ h2 {
 }
 
 .unit-photo-copy .unit-avail {
-  margin: -6px 0 16px;
+  margin: -6px 0 8px;
   color: var(--ink);
   font-size: 13px;
   line-height: 1.55;
+}
+
+.unit-photo-copy .unit-deposit {
+  margin: 0 0 16px;
 }
 
 .unit-photo-actions {
