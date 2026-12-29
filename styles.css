@@ -928,6 +928,21 @@ h2 {
   font-size: 14px;
 }
 
+.unit-quote-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.unit-photo-card .unit-quote-cta {
+  width: 100%;
+}
+
 .unit-photo-card .unit-chat-cta {
   width: 100%;
 }

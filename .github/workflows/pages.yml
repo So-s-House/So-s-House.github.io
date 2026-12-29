@@ -29,9 +29,10 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p _site/assets
+          mkdir -p _site/assets _site/book
           cp index.html styles.css app.js gallery.js viewer.js channeltalk.js .nojekyll README.md _site/
           cp -a assets/. _site/assets/
+          cp -a book/. _site/book/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
