@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261229-3" />
+    <link rel="stylesheet" href="styles.css?v=20261229-4" />
     <script type="importmap">
       {
         "imports": {
@@ -491,7 +491,22 @@
 
       <section id="payment" class="payment">
         <p class="eyebrow" data-i18n="paymentEyebrow">Payment</p>
-        <h2 data-i18n="paymentTitle">PayPal · Wise · Revolut · Bank Transfer</h2>
+        <h2 data-i18n="paymentTitle">Accepted payment methods</h2>
+        <ul class="pay-logos" data-i18n-aria="paymentMethodsLabel" aria-label="Payment methods">
+          <li class="pay-logo">
+            <img src="assets/payments/paypal.svg" alt="PayPal" width="90" height="30" loading="lazy" decoding="async" />
+          </li>
+          <li class="pay-logo pay-logo-wise">
+            <img src="assets/payments/wise.svg" alt="Wise" width="154" height="64" loading="lazy" decoding="async" />
+          </li>
+          <li class="pay-logo">
+            <img src="assets/payments/revolut.svg" alt="Revolut" width="136" height="30" loading="lazy" decoding="async" />
+          </li>
+          <li class="pay-logo pay-logo-bank">
+            <img src="assets/payments/bank-transfer.svg" alt="Bank transfer" width="30" height="30" loading="lazy" decoding="async" />
+            <span data-i18n="paymentBankLabel" aria-hidden="true">Bank transfer</span>
+          </li>
+        </ul>
         <p class="contact-lead" data-i18n="paymentLead">
           Accepted methods: PayPal, Wise, Revolut, and Korean bank transfer. Guests can send KRW from Wise, Revolut, or any international bank app. Payment details are shared privately in live chat once the booking is confirmed.
         </p>
@@ -564,7 +579,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261229-3"></script>
+    <script src="app.js?v=20261229-4"></script>
     <script src="gallery.js?v=20261229-2"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
     <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js
