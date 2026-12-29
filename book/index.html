@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instant quote — So's House</title>
+    <meta
+      name="description"
+      content="Get a stay quote for Unit 1 or Unit 2. Utilities are billed separately."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="../assets/logo-mark.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/logo-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+KR:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=20261229-7" />
+    <link rel="stylesheet" href="book.css?v=20261229-1" />
+  </head>
+  <body class="book-page">
+    <a class="skip" href="#quote" data-i18n="skip">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand-mark" href="../" aria-label="So's House">
+        <img src="../assets/logo-mark.png" alt="" width="1080" height="1080" />
+      </a>
+      <div class="topbar-actions">
+        <a class="topbar-link" href="../" data-i18n="navHome">Home</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KR</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="quote" class="book-main">
+      <p class="eyebrow" data-i18n="eyebrow">Booking quote</p>
+      <h1 data-i18n="heading">Get an instant quote</h1>
+      <p class="book-lead" data-i18n="lead">
+        Choose a unit, dates, and stay length. Prices appear only after you pick options.
+      </p>
+
+      <form id="quote-form" class="book-form">
+        <label class="book-field">
+          <span data-i18n="unitLabel">Unit</span>
+          <select id="unit" name="unit">
+            <option value="1" data-i18n="unit1">Unit 1 · Samgakji · 1 person</option>
+            <option value="2" data-i18n="unit2">Unit 2 · Hyochang Park · 2+ people welcome</option>
+          </select>
+        </label>
+
+        <label class="book-field">
+          <span data-i18n="startLabel">Move-in date</span>
+          <input id="start" name="start" type="date" min="2027-01-06" required />
+        </label>
+
+        <fieldset class="book-field">
+          <legend data-i18n="stayTypeLabel">Stay length</legend>
+          <div class="book-pills">
+            <label><input type="radio" name="stayType" value="months" checked /> <span data-i18n="stayMonths">Months</span></label>
+            <label><input type="radio" name="stayType" value="weeks" /> <span data-i18n="stayWeeks">Weeks</span></label>
+          </div>
+        </fieldset>
+
+        <label class="book-field" id="months-field">
+          <span data-i18n="monthsLabel">Number of months</span>
+          <select id="months" name="months"></select>
+        </label>
+
+        <label class="book-field" id="weeks-field" hidden>
+          <span data-i18n="weeksLabel">Number of weeks</span>
+          <select id="weeks" name="weeks"></select>
+        </label>
+
+        <label class="book-field">
+          <span data-i18n="guestsLabel">Number of guests</span>
+          <input id="guests" name="guests" type="number" min="1" max="1" value="1" required />
+        </label>
+
+        <fieldset class="book-field" id="deposit-field">
+          <legend data-i18n="depositLabel">Deposit</legend>
+          <label class="book-choice">
+            <input type="radio" name="deposit" value="990000" checked />
+            <span data-i18n="depositStandard">₩990,000 standard deposit</span>
+          </label>
+          <label class="book-choice">
+            <input type="radio" name="deposit" value="500000" />
+            <span data-i18n="depositLow">₩500,000 low deposit (+₩50,000 / month)</span>
+          </label>
+        </fieldset>
+
+        <p id="weekly-deposit-note" class="book-note" hidden data-i18n="weeklyDepositNote">
+          Short stays use a fixed deposit. There is no deposit choice.
+        </p>
+        <p class="book-note" data-i18n="utilitiesNote">
+          Utilities are billed separately based on actual usage. They are not included in these totals.
+        </p>
+        <p id="form-error" class="book-error" hidden></p>
+      </form>
+
+      <section id="quote-card" class="quote-card" hidden>
+        <h2 data-i18n="quoteTitle">Your quote</h2>
+        <dl>
+          <div>
+            <dt id="q-rent-label" data-i18n="monthlyRent">Monthly rent after discount</dt>
+            <dd id="q-rent"></dd>
+          </div>
+          <div id="q-discount-row">
+            <dt data-i18n="discount">Discount</dt>
+            <dd id="q-discount"></dd>
+          </div>
+          <div>
+            <dt data-i18n="deposit">Deposit</dt>
+            <dd id="q-deposit"></dd>
+          </div>
+          <div>
+            <dt data-i18n="moveOut">Move-out date</dt>
+            <dd id="q-moveout"></dd>
+          </div>
+          <div>
+            <dt data-i18n="firstPayment">First payment due</dt>
+            <dd id="q-first"></dd>
+          </div>
+          <div>
+            <dt data-i18n="totalRent">Total rent for the stay</dt>
+            <dd id="q-total"></dd>
+          </div>
+        </dl>
+        <p class="book-note" data-i18n="utilitiesNote">
+          Utilities are billed separately based on actual usage. They are not included in these totals.
+        </p>
+        <button type="button" class="ct-chat-cta book-request" id="request-booking">
+          <span class="ct-chat-icon" aria-hidden="true"></span>
+          <span data-i18n="requestCta">Request this booking</span>
+        </button>
+        <p class="book-note" data-i18n="confirmNote">
+          We'll confirm availability and send secure payment details (PayPal or bank transfer) in chat.
+        </p>
+      </section>
+    </main>
+
+    <div id="toast" class="book-toast" hidden></div>
+
+    <script src="book.js?v=20261229-1"></script>
+    <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js
+         (or revert that commit) after the 2027-01-10 trial ends. -->
+    <script src="../channeltalk.js" defer></script>
+  </body>
+</html>
