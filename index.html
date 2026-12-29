@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261229-4" />
+    <link rel="stylesheet" href="styles.css?v=20261229-5" />
     <script type="importmap">
       {
         "imports": {
@@ -95,7 +95,7 @@
     </header>
 
     <div class="avail-strip" role="note">
-      <p data-i18n="availStrip">Unit 1 &amp; Unit 2 open Jan 6, 2027 · Utilities included · ARC registration support · International students welcome</p>
+      <p data-i18n="availStrip">Unit 1 &amp; Unit 2 open Jan 6, 2027 · Utilities billed separately (actual usage) · ARC registration support · International students welcome</p>
     </div>
 
     <main>
@@ -122,12 +122,14 @@
           <article class="hero-unit">
             <p class="hero-unit-label" data-i18n="unit1">Unit 1</p>
             <p class="hero-unit-meta" data-i18n="unit1Hero">1 person · 3 min walk to Samgakji Stn, Lines 4 &amp; 6</p>
-            <p class="hero-unit-price" data-i18n="unit1Price">Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
+            <p class="unit-deposit" data-i18n="unitDeposit">Deposit under ₩1M</p>
+            <p class="hero-unit-price" data-i18n="unit1Price">Utilities billed separately (actual usage) · Rates &amp; long-stay options — ask us in live chat</p>
           </article>
           <article class="hero-unit">
             <p class="hero-unit-label" data-i18n="unit2">Unit 2</p>
             <p class="hero-unit-meta" data-i18n="unit2Hero">Up to 2 people · Rooftop duplex · 5 min walk to Hyochang Park Stn</p>
-            <p class="hero-unit-price" data-i18n="unit2Price">Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
+            <p class="unit-deposit" data-i18n="unitDeposit">Deposit under ₩1M</p>
+            <p class="hero-unit-price" data-i18n="unit2Price">Utilities billed separately (actual usage) · Rates &amp; long-stay options — ask us in live chat</p>
           </article>
         </div>
         <p class="hero-welcome-note" data-i18n="heroWelcomeNote">International students welcome · ARC registration support</p>
@@ -413,7 +415,8 @@
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit1">Unit 1</h3>
                 <p data-i18n="noteUnit1">Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station, Lines 4 &amp; 6</p>
-                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6, 2027 · 1 person · Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
+                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6, 2027 · 1 person · Utilities billed separately (actual usage) · Rates &amp; long-stay options — ask us in live chat</p>
+                <p class="unit-deposit" data-i18n="unitDeposit">Deposit under ₩1M</p>
                 <div class="unit-photo-actions">
                   <button type="button" class="unit-photo-more" data-open-gallery="unit1">
                     <span data-more-label="unit1">View More Photos (19)</span>
@@ -440,7 +443,8 @@
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit2">Unit 2</h3>
                 <p data-i18n="noteUnit2">Hyochang Park · Yongsan-gu · 5-minute walk from Hyochang Park Station</p>
-                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6, 2027 · Up to 2 people · Rooftop duplex · Utilities included · Rates &amp; long-stay options — ask us in live chat</p>
+                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6, 2027 · Up to 2 people · Rooftop duplex · Utilities billed separately (actual usage) · Rates &amp; long-stay options — ask us in live chat</p>
+                <p class="unit-deposit" data-i18n="unitDeposit">Deposit under ₩1M</p>
                 <div class="unit-photo-actions">
                   <button type="button" class="unit-photo-more" data-open-gallery="unit2">
                     <span data-more-label="unit2">View More Photos (17)</span>
@@ -579,7 +583,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261229-4"></script>
+    <script src="app.js?v=20261229-5"></script>
     <script src="gallery.js?v=20261229-2"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
     <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js
