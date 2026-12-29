@@ -31,7 +31,7 @@
       crossorigin=""
     />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-    <link rel="stylesheet" href="styles.css?v=20261228-2" />
+    <link rel="stylesheet" href="styles.css?v=20261229-1" />
     <script type="importmap">
       {
         "imports": {
@@ -84,7 +84,7 @@
         <img src="assets/logo-mark.png" alt="" width="1080" height="1080" />
       </a>
       <div class="topbar-actions">
-        <a class="topbar-link" href="#contact" data-i18n="navContact">Contact</a>
+        <button type="button" class="topbar-link topbar-chat" data-open-channeltalk data-i18n="navContact">Chat</button>
         <a class="topbar-link" href="#payment" data-i18n="navPayment">Payment</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
@@ -95,7 +95,7 @@
     </header>
 
     <div class="avail-strip" role="note">
-      <p data-i18n="availStrip">Both Units Open Jan 6 · Unit 2 Duplex (Hyochang Park, 1–2 guests, ₩330K deposit, ₩1.15M/mo) · Unit 1 Solo (Samgakji, 6+ mo from ₩800K, ₩300K deposit) · Utilities Incl. · ARC Support</p>
+      <p data-i18n="availStrip">Unit 1 &amp; Unit 2 open Jan 6, 2027 · Utilities included · ARC registration support · International students welcome</p>
     </div>
 
     <main>
@@ -113,9 +113,32 @@
         <p class="hero-sub" data-i18n="heroSub">
           Your first days in Seoul — whatever happens, we'll figure it out together.
         </p>
-        <button type="button" class="hero-chat-cta" data-open-channeltalk data-i18n="heroChatCta">
-          Check Jan 6 Dates in Live Chat (EN)
+        <button type="button" class="ct-chat-cta hero-chat-cta" data-open-channeltalk>
+          <span class="ct-chat-icon" aria-hidden="true"></span>
+          <span data-i18n="heroChatCta">Chat with us</span>
         </button>
+        <p class="hero-avail-kicker" data-i18n="heroAvailKicker">Two rooms open January 6, 2027</p>
+        <div class="hero-units">
+          <article class="hero-unit">
+            <p class="hero-unit-label" data-i18n="unit1">Unit 1</p>
+            <p class="hero-unit-meta" data-i18n="unit1Hero">1 person · 3 min walk to Samgakji Stn, Lines 4 &amp; 6</p>
+            <p class="hero-unit-price" data-i18n="unit1Price">₩300,000/week or ₩1,200,000/month · ₩800,000/month for 6+ months · Utilities included</p>
+            <button type="button" class="ct-chat-cta unit-chat-cta" data-open-channeltalk="unit1">
+              <span class="ct-chat-icon" aria-hidden="true"></span>
+              <span data-i18n="unit1ChatCta">Chat about Unit 1</span>
+            </button>
+          </article>
+          <article class="hero-unit">
+            <p class="hero-unit-label" data-i18n="unit2">Unit 2</p>
+            <p class="hero-unit-meta" data-i18n="unit2Hero">Up to 2 people · Rooftop duplex · 5 min walk to Hyochang Park Stn</p>
+            <p class="hero-unit-price" data-i18n="unit2Price">₩300,000/week or ₩1,150,000/month · ₩1,100,000/month for 6+ months · Utilities included</p>
+            <button type="button" class="ct-chat-cta unit-chat-cta" data-open-channeltalk="unit2">
+              <span class="ct-chat-icon" aria-hidden="true"></span>
+              <span data-i18n="unit2ChatCta">Chat about Unit 2</span>
+            </button>
+          </article>
+        </div>
+        <p class="hero-welcome-note" data-i18n="heroWelcomeNote">International students welcome · ARC registration support</p>
       </section>
 
       <section id="spirit" class="spirit">
@@ -156,10 +179,10 @@
       </section>
 
       <section id="places" class="places">
-        <p class="eyebrow" data-i18n="placesEyebrow">Neighborhoods you can stay in</p>
-        <h2 data-i18n="placesTitle">Yongsan, three quiet places</h2>
+        <p class="eyebrow" data-i18n="placesEyebrow">Open for January 6</p>
+        <h2 data-i18n="placesTitle">Two homes opening January 6</h2>
         <p class="places-lead" data-i18n="placesLead">
-          The marks on the map point only to the feeling of each neighborhood.
+          Unit 1 in Samgakji and Unit 2 in Hyochang Park. The marks on the map point only to the feeling of each neighborhood.
         </p>
 
         <div class="pills" role="tablist" aria-label="Units">
@@ -169,14 +192,15 @@
           <button type="button" class="pill" data-unit="unit2" role="tab" aria-selected="false">
             <span data-i18n="unit2">Unit 2</span>
           </button>
-          <button type="button" class="pill" data-unit="unit3" role="tab" aria-selected="false">
+          <button type="button" class="pill is-unavailable" data-unit="unit3" role="tab" aria-selected="false">
             <span data-i18n="unit3">Unit 3</span>
+            <span class="pill-status" data-i18n="unitUnavailableShort">Unavailable</span>
           </button>
         </div>
 
         <div id="map" class="map" role="application" aria-label="Yongsan neighborhood map"></div>
         <p id="hood-note" class="hood-note" data-i18n="noteUnit1">
-          Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station
+          Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station, Lines 4 &amp; 6
         </p>
 
         <div class="unit-more-row" id="unit-more-row">
@@ -223,13 +247,13 @@
               </button>
               <button
                 type="button"
-                class="pill"
+                class="pill is-unavailable"
                 data-space="unit3"
                 role="tab"
                 aria-selected="false"
-                data-i18n="unit3"
               >
-                Unit 3
+                <span data-i18n="unit3">Unit 3</span>
+                <span class="pill-status" data-i18n="unitUnavailableShort">Unavailable</span>
               </button>
             </div>
           </div>
@@ -390,20 +414,21 @@
                   alt=""
                   width="1600"
                   height="1069"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </button>
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit1">Unit 1</h3>
-                <p data-i18n="noteUnit1">Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station</p>
-                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6 · Solo · Samgakji · 6+ mo from ₩800K · ₩300K deposit</p>
+                <p data-i18n="noteUnit1">Samgakji · Yongsan-gu · 3-minute walk from Samgakji Station, Lines 4 &amp; 6</p>
+                <p class="unit-avail" data-i18n="unit1Avail">Available Jan 6, 2027 · 1 person · ₩300,000/week or ₩1,200,000/month · ₩800,000/month for 6+ months · Utilities included</p>
                 <div class="unit-photo-actions">
                   <button type="button" class="unit-photo-more" data-open-gallery="unit1">
                     <span data-more-label="unit1">View More Photos (19)</span>
                   </button>
-                  <button type="button" class="unit-chat-cta" data-open-channeltalk="unit1" data-i18n="unitChatCta">
-                    Ask in Live Chat
+                  <button type="button" class="ct-chat-cta unit-chat-cta" data-open-channeltalk="unit1">
+                    <span class="ct-chat-icon" aria-hidden="true"></span>
+                    <span data-i18n="unitChatCta">Chat with us</span>
                   </button>
                 </div>
               </div>
@@ -416,38 +441,40 @@
                   alt=""
                   width="1600"
                   height="1067"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </button>
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit2">Unit 2</h3>
                 <p data-i18n="noteUnit2">Hyochang Park · Yongsan-gu · 5-minute walk from Hyochang Park Station</p>
-                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6 · Duplex · Hyochang Park · 1–2 guests · ₩1.15M/mo · ₩330K deposit</p>
+                <p class="unit-avail" data-i18n="unit2Avail">Available Jan 6, 2027 · Up to 2 people · Rooftop duplex · ₩300,000/week or ₩1,150,000/month · ₩1,100,000/month for 6+ months · Utilities included</p>
                 <div class="unit-photo-actions">
                   <button type="button" class="unit-photo-more" data-open-gallery="unit2">
                     <span data-more-label="unit2">View More Photos (17)</span>
                   </button>
-                  <button type="button" class="unit-chat-cta" data-open-channeltalk="unit2" data-i18n="unitChatCta">
-                    Ask in Live Chat
+                  <button type="button" class="ct-chat-cta unit-chat-cta" data-open-channeltalk="unit2">
+                    <span class="ct-chat-icon" aria-hidden="true"></span>
+                    <span data-i18n="unitChatCta">Chat with us</span>
                   </button>
                 </div>
               </div>
             </article>
 
-            <article class="unit-photo-card">
+            <article class="unit-photo-card is-unavailable">
               <button type="button" class="unit-photo-cover" data-open-gallery="unit3" aria-label="Unit 3">
                 <img
                   src="assets/gallery/unit3/01_bedroom.jpg"
                   alt=""
                   width="1600"
                   height="1200"
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                 />
               </button>
               <div class="unit-photo-copy">
                 <h3 data-i18n="unit3">Unit 3</h3>
+                <p class="unit-avail unit-unavailable" data-i18n="unit3Avail">Currently unavailable</p>
                 <p data-i18n="noteUnit3">Hyochang Park · Yongsan-gu · 5–7 minute walk from Hyochang Park Station</p>
                 <button type="button" class="unit-photo-more" data-open-gallery="unit3">
                   <span data-more-label="unit3">View More Photos (24)</span>
@@ -464,8 +491,9 @@
         <p class="contact-lead" data-i18n="contactLead">
           Questions about a room, dates, or settling into Seoul — start a live chat anytime.
         </p>
-        <button type="button" class="contact-chat-cta" data-open-channeltalk data-i18n="contactChatCta">
-          Open Live Chat
+        <button type="button" class="ct-chat-cta contact-chat-cta" data-open-channeltalk>
+          <span class="ct-chat-icon" aria-hidden="true"></span>
+          <span data-i18n="contactChatCta">Chat with us</span>
         </button>
       </section>
 
@@ -690,6 +718,13 @@
       </p>
     </footer>
 
+    <div class="chat-dock" id="chat-dock">
+      <button type="button" class="ct-chat-cta chat-dock-btn" data-open-channeltalk>
+        <span class="ct-chat-icon" aria-hidden="true"></span>
+        <span data-i18n="dockChatCta">Chat with us</span>
+      </button>
+    </div>
+
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
@@ -697,7 +732,7 @@
     ></script>
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
     <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js"></script>
-    <script src="app.js?v=20261228-2"></script>
+    <script src="app.js?v=20261229-1"></script>
     <script src="gallery.js?v=20261227-6"></script>
     <script type="module" src="viewer.js?v=20261226-5"></script>
     <!-- Channel Talk trial widget. Remove this tag together with channeltalk.js

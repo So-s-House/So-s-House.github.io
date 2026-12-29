@@ -38,6 +38,35 @@ const CHANNEL_TALK_ENABLED = true;
     });
   }
 
+  function wantsChatDeepLink() {
+    try {
+      var params = new URLSearchParams(window.location.search || "");
+      var chat = String(params.get("chat") || "").toLowerCase();
+      if (chat === "1" || chat === "true" || chat === "open") return true;
+    } catch (err) {}
+    var hash = String(window.location.hash || "")
+      .replace(/^#/, "")
+      .toLowerCase();
+    return hash === "chat";
+  }
+
+  function openChatDeepLink() {
+    if (!wantsChatDeepLink()) return;
+    try {
+      if (typeof window.ChannelIO === "function") {
+        window.ChannelIO("showMessenger");
+      }
+    } catch (err) {}
+  }
+
+  function syncHeroDock() {
+    var heroCta = document.querySelector(".hero-chat-cta");
+    if (!heroCta) return;
+    var rect = heroCta.getBoundingClientRect();
+    var visible = rect.bottom > 64 && rect.top < window.innerHeight - 24;
+    document.body.classList.toggle("hero-cta-visible", visible);
+  }
+
   function readyDom(fn) {
     if (document.body) {
       fn();
@@ -50,6 +79,7 @@ const CHANNEL_TALK_ENABLED = true;
     clearTrackingStorage();
     readyDom(function () {
       bindChatCtas(false);
+      document.body.classList.add("channeltalk-off");
     });
     return;
   }
@@ -60,6 +90,8 @@ const CHANNEL_TALK_ENABLED = true;
   var syncedLang = null;
   var buttonHidden = false;
   var trackingState = null;
+  var messengerOpen = false;
+  var deepLinkOpened = false;
 
   function currentLang() {
     var host = window.SoHouseUI;
@@ -344,11 +376,17 @@ const CHANNEL_TALK_ENABLED = true;
 
     try {
       window.ChannelIO("onShowMessenger", function () {
+        messengerOpen = true;
+        document.body.classList.add("messenger-open");
         trackSafe("chat_widget_open", {
           visitCount: state.meta && state.meta.visitCount,
           firstUtmCampaign: (state.first && state.first.utmCampaign) || "",
           lastUtmCampaign: (state.last && state.last.utmCampaign) || "",
         });
+      });
+      window.ChannelIO("onHideMessenger", function () {
+        messengerOpen = false;
+        document.body.classList.remove("messenger-open");
       });
       window.ChannelIO("onChatCreated", function () {
         trackSafe("chat_created", {
@@ -410,11 +448,19 @@ const CHANNEL_TALK_ENABLED = true;
         syncLanguage();
         syncButton();
         afterBoot(trackingState);
+        if (!deepLinkOpened) {
+          deepLinkOpened = true;
+          openChatDeepLink();
+        }
       }
     );
   }
 
   function observeSite() {
+    window.addEventListener("hashchange", function () {
+      openChatDeepLink();
+    });
+
     document.addEventListener("sohouse:lang", function () {
       syncLanguage();
     });
@@ -455,5 +501,9 @@ const CHANNEL_TALK_ENABLED = true;
     bindChatCtas(true);
     bindFunnel(trackingState);
     observeSite();
+    syncHeroDock();
+    window.addEventListener("scroll", syncHeroDock, { passive: true });
+    window.addEventListener("resize", syncHeroDock);
+    openChatDeepLink();
   });
 })();
